@@ -12,9 +12,12 @@ import { FAME } from '../content/fame'
 /** Images the interface itself uses (paths inside public/img). */
 export const UI_IMAGES: readonly string[] = [
   ...Object.keys(imageWidths).map(path => 'detail/' + path),
-  'logo/koren.svg',
-  'logo/koren-compact.svg',
-  'logo/koren-white.svg',
+  'logo/lion-banner.webp',
+  'logo/lion-horizontal-16x9.webp',
+  'logo/lion-icon.webp',
+  'logo/lion-landscape-4x3.webp',
+  'logo/lion-portrait-3x4.webp',
+  'logo/lion-portrait-9x16.webp',
   'heroes/koren-wave.webp',
   'heroes/raya-wave.webp',
   'ornaments/left.png',

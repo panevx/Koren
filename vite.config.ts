@@ -132,10 +132,7 @@ export default defineConfig(({ mode }) => ({
           '**/*.{js,css,woff2}',
           'index.html',
           'favicon.svg',
-          'img/logo/*.svg',
-          // v0.26: only the 192 px icon. The 512 px icons (65 + 61 KB) and the iOS icon are read by the browser when the app is
-          // INSTALLED, which happens online — the app itself never shows them, so keeping them offline only cost 141 KB.
-          'img/icons/icon-192.png',
+          'img/logo/lion-icon.webp',
           'img/ornaments/*.png',
           'img/heroes/*-wave.webp',
           'img/heroes/*-joy.webp',

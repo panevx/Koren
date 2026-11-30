@@ -29,7 +29,7 @@ export function Welcome() {
             transition={bouncy}
             className="mat-glass edge-light relative rounded-[2rem] px-6 py-3"
           >
-            <Logo className="w-36 side:w-28" />
+            <Logo />
           </m.div>
           <div className="relative z-20 mt-auto -mb-6 flex items-end justify-center gap-2 side:mb-3">
             <m.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...bouncy, delay: 0.12 }} className="relative">
