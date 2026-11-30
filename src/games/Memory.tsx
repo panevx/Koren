@@ -1,5 +1,6 @@
 import { fitWords, hyphenSafe } from '../components/fit'
 import { useEffect, useMemo, useState } from 'react'
+import { detailImage } from '../components/detailImage'
 import { img } from '../components/Brand'
 import { ART } from '../world'
 import type { MemoryGame, Option } from '../content/schema'
@@ -56,6 +57,8 @@ export function Memory({ game, onDone }: { game: MemoryGame; onDone: () => void 
 
   const cols = cards.length <= 4 ? 'grid-cols-2' : cards.length <= 9 ? 'grid-cols-3' : 'grid-cols-4'
 
+  const faceSizes = cards.length <= 4 ? 'min(40vw, 220px)' : cards.length <= 9 ? 'min(26vw, 150px)' : 'min(19vw, 110px)'
+
   return (
     <div className="flex flex-1 flex-col gap-3">
       <Prompt>{l(game.prompt)}</Prompt>
@@ -90,7 +93,7 @@ export function Memory({ game, onDone }: { game: MemoryGame; onDone: () => void 
                     done ? 'bg-green-soft ring-[3px] ring-green' : 'bg-white'
                   }`}
                 >
-                  {f.img && <img src={img(f.img)} alt="" draggable={false} className={`pop-3d object-contain ${game.pairs[pairOf(card)]!.b ? 'size-[70%]' : 'size-[88%]'}`} />}
+                  {f.img && <img src={img(f.img)} {...detailImage(f.img, faceSizes)} alt="" draggable={false} className={`pop-3d object-contain ${game.pairs[pairOf(card)]!.b ? 'size-[70%]' : 'size-[88%]'}`} />}
                   {/* Picture + picture (for children who cannot read yet): the picture alone, its name is the button's label. */}
                   {(!f.img || game.pairs[pairOf(card)]!.b) && (
                     <span className="leading-tight font-extrabold" style={fitWords(l(f), f.img ? 'clamp(0.55rem,11cqw,0.95rem)' : 'clamp(0.7rem,15cqw,1.25rem)', 0.64, true)}>
