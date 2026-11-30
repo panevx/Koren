@@ -1,3 +1,4 @@
+import { detailImage } from '../components/detailImage'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { img } from '../components/Brand'
@@ -436,6 +437,7 @@ function InfoPanel({ sel, onClose, missionsAt }: { sel: NonNullable<Selection>; 
         {art && (
           <m.img
             src={img(art)}
+            {...detailImage(art, '(min-width: 1024px) and (min-height: 600px) 52px, min(104px, 26vw)')}
             alt=""
             initial={{ scale: 0.4, y: 20, rotate: -10 }}
             animate={{ scale: 1, y: 0, rotate: 0 }}
