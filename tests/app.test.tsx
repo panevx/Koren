@@ -50,6 +50,8 @@ describe('first visit → hub → reload', () => {
     fireEvent.click(screen.getByRole('button', { name: /Start the adventure/ }))
     expect(await screen.findByRole('heading', { name: 'How old are you?' })).toBeInTheDocument()
 
+    expect(screen.getAllByRole('radio')).toHaveLength(2)
+    expect(screen.getByRole('slider')).toHaveAttribute('min', '7')
     fireEvent.click(screen.getByRole('radio', { name: /11 – 14 years/ }))
     expect(document.documentElement.dataset.level).toBe('guard')
 
@@ -73,7 +75,7 @@ describe('first visit → hub → reload', () => {
 
 describe('age levels change the interface', () => {
   it.each([
-    [5, 'small'],
+    [5, 'young'],
     [8, 'young'],
     [13, 'guard'],
   ])('age %i sets data-level=%s', (age, level) => {

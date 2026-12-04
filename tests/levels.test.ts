@@ -11,7 +11,7 @@ describe('ageToLevel', () => {
   })
 
   it('clamps out-of-range and junk values', () => {
-    expect(clampAge(2)).toBe(4)
+    expect(clampAge(2)).toBe(7)
     expect(clampAge(99)).toBe(14)
     expect(clampAge(7.6)).toBe(8)
     expect(clampAge(Number.NaN)).toBe(8)

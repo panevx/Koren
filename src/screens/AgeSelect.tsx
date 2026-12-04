@@ -5,7 +5,6 @@ import { Button, Screen, TopBar } from '../components/ui'
 import { useT } from '../i18n/useT'
 import { useWide } from '../useWide'
 
-/** First visit, step 2: choose one of the three worlds (or the exact age), then the sign. Wide screen: three portals. */
 export function AgeSelect() {
   const t = useT()
   const navigate = useNavigate()
