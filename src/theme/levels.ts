@@ -4,6 +4,9 @@ export const MIN_AGE = 7
 export const MAX_AGE = 14
 export const DEFAULT_AGE = 8
 
+export const PLAYABLE_LEVELS = ['young', 'guard'] as const
+
+// Includes retired levels so existing badges and chapter rewards survive profile migration.
 export const LEVELS: readonly Level[] = ['small', 'young', 'guard']
 
 /** Age a level card selects when the current age is outside that level. */

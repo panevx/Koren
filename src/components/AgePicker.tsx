@@ -4,7 +4,7 @@ import type { SceneId } from '../content/schema'
 import { useT } from '../i18n/useT'
 import { bouncy, m } from '../motion'
 import { useAge, useProfiles } from '../store/profiles'
-import { LEVEL_DEFAULT_AGE, MAX_AGE, MIN_AGE, ageToLevel, type Level } from '../theme/levels'
+import { PLAYABLE_LEVELS, LEVEL_DEFAULT_AGE, MAX_AGE, MIN_AGE, ageToLevel, type Level } from '../theme/levels'
 import { MODE_ART } from '../world'
 import { img } from './Brand'
 import { fitWords } from './fit'
@@ -30,7 +30,7 @@ export function AgePicker({ action }: { action?: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 wide:gap-6">
       <div role="radiogroup" aria-label={t('age.subtitle')} className="grid gap-3 wide:grid-cols-2 wide:gap-5">
-        {(['young', 'guard'] as const).map((level) => (
+        {PLAYABLE_LEVELS.map((level) => (
           <ModeWorld key={level} level={level} selected={level === current} onPick={() => setAge(LEVEL_DEFAULT_AGE[level])} />
         ))}
       </div>
