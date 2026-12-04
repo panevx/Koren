@@ -133,7 +133,7 @@ export default defineConfig(({ mode }) => ({
           'index.html',
           'favicon.svg',
           'img/logo/lion-icon.webp',
-          'img/ornaments/*.png',
+          'img/ornaments/*.webp',
           'img/heroes/*-wave.webp',
           'img/heroes/*-joy.webp',
           'img/tiles/*.webp',

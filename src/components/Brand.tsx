@@ -147,9 +147,9 @@ export function Avatar({ hero, mood, className = 'size-14' }: { hero: Hero; mood
 export function Ornamented({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-2 ${className}`}>
-      <img src={img('ornaments/left.png')} alt="" width={56} height={57} className="size-5 shrink-0" />
+      <img src={img('ornaments/left.webp')} alt="" width={56} height={57} className="size-5 shrink-0" />
       {children}
-      <img src={img('ornaments/right.png')} alt="" width={56} height={56} className="size-5 shrink-0" />
+      <img src={img('ornaments/right.webp')} alt="" width={56} height={56} className="size-5 shrink-0" />
     </div>
   )
 }
