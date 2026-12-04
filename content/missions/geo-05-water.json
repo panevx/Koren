@@ -179,6 +179,28 @@
               "bg": "Гнезди в Сребърна",
               "en": "Nests at Srebarna"
             }
+          },
+          {
+            "a": {
+              "bg": "Жаба",
+              "en": "Frog",
+              "img": "animals/frog.webp"
+            },
+            "b": {
+              "bg": "От яйцата ѝ се излюпват попови лъжички",
+              "en": "Its eggs hatch into tadpoles"
+            }
+          },
+          {
+            "a": {
+              "bg": "Видра",
+              "en": "Otter",
+              "img": "animals/otter.webp"
+            },
+            "b": {
+              "bg": "Лови риба с лапи и зъби и има гъста козина",
+              "en": "Catches fish and has thick fur"
+            }
           }
         ]
       },

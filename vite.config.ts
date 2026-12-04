@@ -114,7 +114,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: 'KOREN — Далеч от България. Близо до корените си.',
         short_name: 'KOREN',
-        description: 'Мисии за деца 4–14 г. за историята, културата, езика и природата на България.',
+        description: 'Мисии за деца 7–14 г. за историята, културата, езика и природата на България.',
         lang: 'bg',
         theme_color: '#138B50',
         background_color: '#F8F5ED',

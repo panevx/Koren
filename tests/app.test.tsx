@@ -73,7 +73,7 @@ describe('first visit → hub → reload', () => {
 
 describe('age levels change the interface', () => {
   it.each([
-    [5, 'small'],
+    [5, 'young'],
     [8, 'young'],
     [13, 'guard'],
   ])('age %i sets data-level=%s', (age, level) => {

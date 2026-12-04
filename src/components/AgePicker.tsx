@@ -4,7 +4,7 @@ import type { SceneId } from '../content/schema'
 import { useT } from '../i18n/useT'
 import { bouncy, m } from '../motion'
 import { useAge, useProfiles } from '../store/profiles'
-import { LEVELS, LEVEL_DEFAULT_AGE, MAX_AGE, MIN_AGE, ageToLevel, type Level } from '../theme/levels'
+import { LEVEL_DEFAULT_AGE, MAX_AGE, MIN_AGE, ageToLevel, type Level } from '../theme/levels'
 import { MODE_ART } from '../world'
 import { img } from './Brand'
 import { fitWords } from './fit'
@@ -12,19 +12,12 @@ import { Icon } from './Icon'
 import { SceneBackdrop } from './Scene'
 import { LevelIcon } from './SectionIcon'
 
-/**
- * v0.26: the three age modes are three different worlds, not three rows of one list —
- * a flower meadow (pictures and play), the mountains (journeys and maps), a fortress at sunset (history and reasons).
- * Each has its own hero, its emblem on a pedestal and one thing far away. Phone: three landscape strips, the chosen one
- * opens and tells what awaits. Wide screen: three portals side by side.
- */
 const WORLD: Record<Level, { scene: SceneId; pedestal: string }> = {
   small: { scene: 'meadow', pedestal: 'tint-gold' },
   young: { scene: 'mountain', pedestal: 'tint-sky' },
   guard: { scene: 'castle', pedestal: 'tint-coral' },
 }
 
-/** The three modes plus the exact age (a slider 4–14). Both edit the age of the child who is playing. */
 /** `action`: shown beside the exact-age ruler (the computer puts "Next" there, so the whole step fits on one screen). */
 export function AgePicker({ action }: { action?: ReactNode }) {
   const t = useT()
@@ -36,8 +29,8 @@ export function AgePicker({ action }: { action?: ReactNode }) {
 
   return (
     <div className="flex flex-col gap-4 wide:gap-6">
-      <div role="radiogroup" aria-label={t('age.subtitle')} className="grid gap-3 wide:grid-cols-3 wide:gap-5">
-        {LEVELS.map((level) => (
+      <div role="radiogroup" aria-label={t('age.subtitle')} className="grid gap-3 wide:grid-cols-2 wide:gap-5">
+        {(['young', 'guard'] as const).map((level) => (
           <ModeWorld key={level} level={level} selected={level === current} onPick={() => setAge(LEVEL_DEFAULT_AGE[level])} />
         ))}
       </div>

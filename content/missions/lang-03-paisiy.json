@@ -119,6 +119,17 @@
               "bg": "Направил първия препис на книгата",
               "en": "Made the first copy of the book"
             }
+          },
+          {
+            "a": {
+              "bg": "Перо и мастило",
+              "en": "Quill and ink",
+              "img": "world/quill-ink.webp"
+            },
+            "b": {
+              "bg": "С тях писарят преписва книгата на ръка",
+              "en": "Tools the scribe uses to copy the book by hand"
+            }
           }
         ],
         "hint": {
