@@ -166,7 +166,7 @@ describe('mission Хан Аспарух (young)', () => {
   })
 
   it.each([
-    [5, 'small'],
+    [5, 'young'],
     [9, 'young'],
     [13, 'guard'],
   ] as const)('age %i plays the %s version', async (age, level) => {

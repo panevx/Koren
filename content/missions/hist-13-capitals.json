@@ -103,6 +103,11 @@
             "bg": "Търново (Царевец)",
             "en": "Tarnovo (Tsarevets)",
             "img": "world/tsarevets-fortress.webp"
+          },
+          {
+            "bg": "София",
+            "en": "Sofia",
+            "img": "world/alexander-nevsky.webp"
           }
         ]
       },

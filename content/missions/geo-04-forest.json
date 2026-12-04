@@ -205,6 +205,16 @@
               "bg": "Пеликанът лови риба в езера като Сребърна.",
               "en": "The pelican catches fish in lakes like Srebarna."
             }
+          },
+          {
+            "bg": "Глиган",
+            "en": "Wild boar",
+            "img": "animals/boar.webp",
+            "bin": 0,
+            "why": {
+              "bg": "Глиганът рови в горската почва за жълъди и корени.",
+              "en": "Wild boar root through forest soil for acorns and roots."
+            }
           }
         ],
         "hint": {

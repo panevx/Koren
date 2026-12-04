@@ -75,7 +75,7 @@ describe('profiles store (per child)', () => {
     const s = useProfiles.getState()
     const second = s.addProfile({ nickname: '', age: 13, avatar: 'helmet' })!
     s.setAge(5)
-    expect(active().age).toBe(5)
+    expect(active().age).toBe(7)
     useProfiles.getState().setActive(second)
     expect(active().age).toBe(13)
   })
@@ -147,7 +147,7 @@ describe('profiles store (per child)', () => {
       }),
     )
     await useProfiles.persist.rehydrate()
-    expect(active()).toMatchObject({ nickname: 'Ани', age: 6, badges: ['rila'] })
+    expect(active()).toMatchObject({ nickname: 'Ани', age: 7, badges: ['rila'] })
   })
 })
 

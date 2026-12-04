@@ -14,7 +14,7 @@ import { useSettings } from '../src/store/settings'
 /** Matches an element by its whole text, even when hyphenated words are wrapped in their own <span> (HyphenSafe). */
 const wholeText = (text: string) => (_: string, el: Element | null) =>
   el?.textContent === text && [...(el?.children ?? [])].every((c) => c.textContent !== text)
-import { LEVEL_DEFAULT_AGE, type Level } from '../src/theme/levels'
+import { LEVEL_DEFAULT_AGE, PLAYABLE_LEVELS } from '../src/theme/levels'
 
 /**
  * Plays EVERY level of EVERY mission to the badge, solving each game from its JSON.
@@ -169,7 +169,8 @@ afterEach(cleanup)
 
 describe('every mission can be finished on every level', () => {
   for (const m of MISSIONS) {
-    for (const level of Object.keys(m.levels) as Level[]) {
+    for (const level of PLAYABLE_LEVELS) {
+      if (!m.levels[level] || (m.ages && !m.ages.includes(level))) continue
       it(`${m.id} · ${level}`, async () => {
         useProfiles.getState().setAge(LEVEL_DEFAULT_AGE[level])
         unlockAllBut(m.id)

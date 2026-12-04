@@ -163,7 +163,7 @@ describe('timeline screen', () => {
   it('tells it in words for the child\'s age', async () => {
     useProfiles.getState().setAge(5)
     renderAt('/timeline')
-    expect(await screen.findByText(epoch('681').text.small.bg)).toBeInTheDocument()
+    expect(await screen.findByText(epoch('681').text.young.bg)).toBeInTheDocument()
     cleanup()
     useProfiles.getState().setAge(13)
     renderAt('/timeline')
