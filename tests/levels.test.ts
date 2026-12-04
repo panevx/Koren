@@ -3,7 +3,7 @@ import { ageToLevel, clampAge } from '../src/theme/levels'
 
 describe('ageToLevel', () => {
   it.each([
-    [4, 'small'], [6, 'small'],
+    [4, 'young'], [6, 'young'],
     [7, 'young'], [10, 'young'],
     [11, 'guard'], [14, 'guard'],
   ])('age %i → %s', (age, level) => {
