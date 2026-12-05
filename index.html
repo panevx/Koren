@@ -53,6 +53,8 @@
       .boot b { font-size: 40px; font-weight: 900; color: #0c6b3c; letter-spacing: -1px; }
       .boot-error { display: none; max-width: 340px; background: #fff; border: 2px solid #ff655c;
         border-radius: 28px; padding: 14px 16px; }
+      .boot-error button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 22px;
+        background: #0c6b3c; color: white; font: inherit; cursor: pointer; }
       .boot.failed .boot-loading { display: none; }
       .boot.failed .boot-error { display: block; }
     </style>
@@ -67,11 +69,9 @@
         <b>KOREN</b>
         <span class="boot-loading">Зареждане… · Loading…</span>
         <div class="boot-error" role="alert">
-          <p>Приложението не успя да се зареди. Опитай да презаредиш страницата.</p>
-          <p>The app could not load. Please reload the page.</p>
-          <p style="font-size:13px;color:#55635b">
-            GitHub Pages: Settings → Pages → Deploy from a branch → <code>gh-pages</code> / root
-          </p>
+          <p>Приложението не успя да се зареди.</p>
+          <p lang="en">The app could not load.</p>
+          <button type="button" onclick="window.location.reload()">Презареди · <span lang="en">Reload</span></button>
         </div>
       </div>
     </div>

@@ -151,7 +151,14 @@ export function Passport() {
 
         <div className="flex flex-col gap-5">
           {earned.length === 0 ? (
-            <p className="fill-satin tint-gold edge-light rounded-[var(--radius-card)] p-4 text-center font-bold">{MISSIONS.length ? t('passport.empty') : t('empty.text')}</p>
+            <div className="fill-satin tint-gold edge-light flex flex-col items-start gap-3 rounded-[var(--radius-card)] p-4">
+              <p>{MISSIONS.length ? t('passport.empty') : t('empty.text')}</p>
+              {MISSIONS.length > 0 && (
+                <Link to="/missions" className="btn-satin tint-green tap inline-flex items-center rounded-full px-5 font-bold text-white">
+                  {t('passport.chooseMission')}
+                </Link>
+              )}
+            </div>
           ) : (
             <section aria-labelledby="earned" className="flex flex-col gap-3">
               <h2 id="earned" className="text-headline px-1">

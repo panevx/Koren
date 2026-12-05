@@ -76,6 +76,8 @@
   "subject.geography": "Geography",
   "mission.exit": "Exit",
   "mission.exitConfirm": "Tap again",
+  "mission.startGame": "Start the game",
+  "passport.chooseMission": "Choose a mission",
   "mission.next": "Next",
   "mission.prev": "Back",
   "mission.phase.story": "Story",

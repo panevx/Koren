@@ -338,7 +338,7 @@ function Story({ lines, onDone }: { lines: StoryLine[]; onDone: () => void }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={bouncy}
           aria-live="polite"
-          className={`mat-paper edge-light relative z-10 m-3 rounded-[1.75rem] px-5 py-4 text-[length:min(1.25rem,5.6vw)] leading-snug font-bold [box-shadow:var(--rim-light),var(--elev-4)] side:mb-auto side:min-w-0 side:flex-1 ${
+          className={`mat-paper edge-light relative z-10 m-3 rounded-[1.75rem] px-5 py-4 text-[length:min(1.25rem,5.6vw)] text-start leading-normal font-normal [box-shadow:var(--rim-light),var(--elev-4)] side:mb-auto side:min-w-0 side:flex-1 ${
             fromRight ? 'origin-bottom-right rounded-br-md' : 'origin-bottom-left rounded-bl-md'
           }`}
         >
@@ -391,7 +391,7 @@ function Story({ lines, onDone }: { lines: StoryLine[]; onDone: () => void }) {
           </Button>
         )}
         <Button variant="accent" className="flex-1" onClick={() => (last ? onDone() : setI(i + 1))}>
-          {t('mission.next')}
+          {t(last ? 'mission.startGame' : 'mission.next')}
           <Icon name="chevron" />
         </Button>
       </div>

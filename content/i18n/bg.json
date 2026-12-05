@@ -76,6 +76,8 @@
   "subject.geography": "География",
   "mission.exit": "Изход",
   "mission.exitConfirm": "Докосни пак",
+  "mission.startGame": "Започни играта",
+  "passport.chooseMission": "Избери мисия",
   "mission.next": "Напред",
   "mission.prev": "Назад",
   "mission.phase.story": "История",
