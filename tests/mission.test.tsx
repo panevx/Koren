@@ -57,9 +57,9 @@ describe('mission Хан Аспарух (young)', () => {
     await screen.findByText(young.story[0]!.bg)
 
     // Story: one line per screen.
-    for (const line of young.story) {
+    for (const [i, line] of young.story.entries()) {
       expect(screen.getByText(line.bg)).toBeInTheDocument()
-      fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+      fireEvent.click(screen.getByRole('button', { name: i === young.story.length - 1 ? 'Започни играта' : 'Напред' }))
     }
 
     // Game: find Pliska on the map. Two wrong taps → Raya's hint; never a dead end.
@@ -133,7 +133,10 @@ describe('mission Хан Аспарух (young)', () => {
   it('the Exit button is visible in every phase and leaves without a badge', async () => {
     renderAt(`/mission/${ID}`)
     expect(await screen.findByRole('button', { name: /Изход/ })).toBeInTheDocument()
-    for (let i = 0; i < young.story.length; i++) fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+    for (let i = 0; i < young.story.length; i++) {
+      const name = i === young.story.length - 1 ? 'Започни играта' : 'Напред'
+      fireEvent.click(screen.getByRole('button', { name }))
+    }
     expect(screen.getByRole('button', { name: /Изход/ })).toBeInTheDocument()
     // In the middle of the game, one tap only asks — a second tap leaves.
     fireEvent.click(screen.getByRole('button', { name: /Изход/ }))
@@ -145,7 +148,10 @@ describe('mission Хан Аспарух (young)', () => {
   it('"back" during the game returns to the story, not out of the mission', async () => {
     renderAt(`/mission/${ID}`, ['/missions'])
     await screen.findByRole('button', { name: /Изход/ })
-    for (let i = 0; i < young.story.length; i++) fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+    for (let i = 0; i < young.story.length; i++) {
+      const name = i === young.story.length - 1 ? 'Започни играта' : 'Напред'
+      fireEvent.click(screen.getByRole('button', { name }))
+    }
     expect(screen.queryByText(young.story[0]!.bg)).not.toBeInTheDocument()
     act(() => goBack())
     expect(await screen.findByText(young.story[0]!.bg)).toBeInTheDocument()
@@ -174,7 +180,10 @@ describe('mission Хан Аспарух (young)', () => {
     renderAt(`/mission/${ID}`)
     const content = mission.levels[level]!
     expect(await screen.findByText(content.story[0]!.bg)).toBeInTheDocument()
-    for (let i = 0; i < content.story.length; i++) fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+    for (let i = 0; i < content.story.length; i++) {
+      const name = i === content.story.length - 1 ? 'Започни играта' : 'Напред'
+      fireEvent.click(screen.getByRole('button', { name }))
+    }
     if (content.game.type !== 'map') throw new Error('expected a map game')
     // Each level has a different number of places to choose from.
     expect(screen.getAllByRole('button', { name: /^Точка \d$/ })).toHaveLength(content.game.choices.length)

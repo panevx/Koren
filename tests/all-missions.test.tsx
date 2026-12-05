@@ -181,7 +181,10 @@ describe('every mission can be finished on every level', () => {
         )
         const content = m.levels[level]!
         await screen.findByText(wholeText(content.story[0]!.bg))
-        for (let i = 0; i < content.story.length; i++) fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+        for (let i = 0; i < content.story.length; i++) {
+          const name = i === content.story.length - 1 ? 'Започни играта' : 'Напред'
+          fireEvent.click(screen.getByRole('button', { name }))
+        }
         await solveGame(content.game)
         if (content.extra) await solveGame(content.extra)
         if (content.check.length) solveQuestions(content.check)
@@ -205,7 +208,10 @@ describe('a break after 3 missions in a row', () => {
       )
       const content = m.levels.young!
       await screen.findByText(wholeText(content.story[0]!.bg))
-      for (let k = 0; k < content.story.length; k++) fireEvent.click(screen.getByRole('button', { name: /Напред/ }))
+      for (let k = 0; k < content.story.length; k++) {
+        const name = k === content.story.length - 1 ? 'Започни играта' : 'Напред'
+        fireEvent.click(screen.getByRole('button', { name }))
+      }
       await solveGame(content.game)
       if (content.extra) await solveGame(content.extra)
       if (content.check.length) solveQuestions(content.check)
