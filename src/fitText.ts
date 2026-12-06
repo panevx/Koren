@@ -83,7 +83,13 @@ export function startFitText() {
   const OPTIONS: MutationObserverInit = { childList: true, characterData: true, subtree: true }
   observer = new MutationObserver(schedule)
   observer.observe(root, OPTIONS)
-  addEventListener('resize', schedule)
+  // Browser zoom may send many resize events. Let CSS reflow while it changes,
+  // then measure the final word breaks once.
+  let resizeIdle: ReturnType<typeof setTimeout> | undefined
+  addEventListener('resize', () => {
+    clearTimeout(resizeIdle)
+    resizeIdle = setTimeout(schedule, 120)
+  })
   void document.fonts?.ready.then(schedule)
   schedule()
 }

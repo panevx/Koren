@@ -233,10 +233,7 @@ body {
  * Only transform is animated, so it stays on the compositor (60 fps).
  */
 .press {
-  transition:
-    transform 0.36s cubic-bezier(0.3, 1.25, 0.5, 1),
-    box-shadow 0.15s ease-out,
-    filter 0.15s ease-out;
+  transition: transform 0.36s cubic-bezier(0.3, 1.25, 0.5, 1);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -650,10 +647,7 @@ body {
     0 1px 1px rgb(var(--glow) / 0.3),
     0 6px 14px -6px rgb(var(--glow) / 0.6),
     0 16px 28px -16px rgb(var(--glow) / 0.5);
-  transition:
-    transform var(--dur-std) var(--ease-tactile),
-    box-shadow var(--dur-std) var(--ease-out-soft),
-    filter var(--dur-std) var(--ease-out-soft);
+  transition: transform var(--dur-std) var(--ease-tactile);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -686,9 +680,7 @@ body {
 /* Lift: an interactive surface that rises a little on hover and settles on press (cards, rows, tiles).
    Transform-only on press (compositor); the shadow change on hover is a one-off, not an animation loop. */
 .lift {
-  transition:
-    transform var(--dur-std) var(--ease-tactile),
-    box-shadow var(--dur-std) var(--ease-out-soft);
+  transition: transform var(--dur-std) var(--ease-tactile);
   -webkit-user-select: none;
   user-select: none;
 }

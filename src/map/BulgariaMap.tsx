@@ -40,6 +40,7 @@ type Props = {
   footer?: ReactNode
 }
 
+const EMPTY_LABELS: MapLabel[] = []
 const MIN_SCALE = 1
 const MAX_SCALE = 5
 const TAP_SLOP = 8 // px a finger may move and still count as a tap
@@ -54,15 +55,42 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * nearest marker within HIT_RADIUS, so close places stay tappable when zoomed in.
  * Every marker is also a real <button> for keyboard and screen-reader users.
  */
-export function BulgariaMap({ markers, onSelect, highlight, label, relief = false, layer, labels = [], onMapTap, footer }: Props) {
+export function BulgariaMap({ markers, onSelect, highlight, label, relief = false, layer, labels = EMPTY_LABELS, onMapTap, footer }: Props) {
   const t = useT()
   const outside = `bg-outside-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const box = useRef<HTMLDivElement>(null)
   const markerRefs = useRef(new Map<string, HTMLElement>())
   const labelRefs = useRef(new Map<string, HTMLElement>())
-  const [view, setView] = useState<View>({ s: 1, tx: 0, ty: 0 })
-  const viewRef = useRef(view)
-  viewRef.current = view
+  const surface = useRef<HTMLDivElement>(null)
+  const viewRef = useRef<View>({ s: 1, tx: 0, ty: 0 })
+  const paintFrame = useRef<number | null>(null)
+  const wheelIdle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const [layoutScale, setLayoutScale] = useState(1)
+
+  // Input can arrive faster than the display refreshes. Paint the latest camera
+  // once per frame, keeping the React tree and collision layout out of the gesture.
+  const updateView = useCallback((next: View) => {
+    viewRef.current = next
+    if (paintFrame.current !== null) return
+    paintFrame.current = requestAnimationFrame(() => {
+      paintFrame.current = null
+      const { s, tx, ty } = viewRef.current
+      const el = surface.current
+      if (!el) return
+      el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${s})`
+      el.style.setProperty('--map-inverse', String(1 / s))
+    })
+  }, [])
+
+  const settle = useCallback(() => {
+    clearTimeout(wheelIdle.current)
+    setLayoutScale(viewRef.current.s)
+  }, [])
+
+  useEffect(() => () => {
+    clearTimeout(wheelIdle.current)
+    if (paintFrame.current !== null) cancelAnimationFrame(paintFrame.current)
+  }, [])
 
   // ── declutter: markers that would cover each other move apart (with a line to the true spot) ──
   const [frameW, setFrameW] = useState(0)
@@ -93,9 +121,9 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
         Object.fromEntries(
           Object.entries(sizes).map(([k, v]) => [k, k.startsWith('label:') ? v : typeof v === 'number' ? v * shrink : { w: v.w * shrink, h: v.h * shrink }]),
         ),
-        frameW > 0 ? (frameW * view.s) / MAP_W : 0,
+        frameW > 0 ? (frameW * layoutScale) / MAP_W : 0,
       ),
-    [markers, labels, sizes, frameW, view.s, shrink],
+    [markers, labels, sizes, frameW, layoutScale, shrink],
   )
 
   const size = () => {
@@ -116,9 +144,9 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
       const ns = clamp(s, MIN_SCALE, MAX_SCALE)
       const cx = (px - from.tx) / from.s
       const cy = (py - from.ty) / from.s
-      setView(constrain({ s: ns, tx: px - cx * ns, ty: py - cy * ns }))
+      updateView(constrain({ s: ns, tx: px - cx * ns, ty: py - cy * ns }))
     },
-    [constrain],
+    [constrain, updateView],
   )
 
   // ── pointer gestures ────────────────────────────────────────────────
@@ -133,6 +161,7 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
     } catch {
       /* the gesture still works without capture */
     }
+    clearTimeout(wheelIdle.current)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     const pts = [...pointers.current.values()]
     const mid = midpoint(pts)
@@ -161,9 +190,9 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
       const cx = (g.x - left - g.start.tx) / g.start.s
       const cy = (g.y - top - g.start.ty) / g.start.s
       const ns = clamp(scale, MIN_SCALE, MAX_SCALE)
-      setView(constrain({ s: ns, tx: mid.x - left - cx * ns, ty: mid.y - top - cy * ns }))
+      updateView(constrain({ s: ns, tx: mid.x - left - cx * ns, ty: mid.y - top - cy * ns }))
     } else {
-      setView(constrain({ s: g.start.s, tx: g.start.tx + (mid.x - g.x), ty: g.start.ty + (mid.y - g.y) }))
+      updateView(constrain({ s: g.start.s, tx: g.start.tx + (mid.x - g.x), ty: g.start.ty + (mid.y - g.y) }))
     }
   }
 
@@ -177,6 +206,8 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
       return
     }
     gesture.current = null
+    settle()
+    if (e.type === 'pointercancel') return
     if (g && !g.moved && !g.multi) selectNearest(e.clientX, e.clientY)
   }
 
@@ -204,16 +235,25 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      if (!e.deltaY || pointers.current.size) return
       const { left, top } = size()
       zoomAt(viewRef.current.s * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX - left, e.clientY - top)
+      clearTimeout(wheelIdle.current)
+      wheelIdle.current = setTimeout(settle, 120)
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
-  }, [zoomAt])
+  }, [zoomAt, settle])
 
   const zoomButton = (factor: number) => {
     const { w, h } = size()
     zoomAt(viewRef.current.s * factor, w / 2, h / 2)
+    settle()
+  }
+
+  const resetView = () => {
+    updateView({ s: 1, tx: 0, ty: 0 })
+    settle()
   }
 
   const pct = (v: number, of: number) => `${(v / of) * 100}%`
@@ -232,8 +272,8 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
         onPointerCancel={onPointerUp}
       >
         <div
+          ref={surface}
           className="absolute inset-0 origin-top-left"
-          style={{ transform: `translate(${view.tx}px, ${view.ty}px) scale(${view.s})` }}
         >
           {/* Real relief (scripts/build-relief.py): the land is painted by the picture, the SVG keeps only the lines. */}
           {relief && <img src={img(RELIEF)} alt="" draggable={false} className="pointer-events-none absolute inset-0 size-full" />}
@@ -263,7 +303,7 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
               return (
                 <g key={`leader-${m.id}`}>
                   <line x1={m.x} y1={m.y} x2={q.x} y2={q.y} stroke="#0C6B3C" strokeWidth={2} strokeOpacity={0.7} vectorEffect="non-scaling-stroke" />
-                  <circle cx={m.x} cy={m.y} r={5 / view.s} fill="#0C6B3C" stroke="#fff" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+                  <circle cx={m.x} cy={m.y} r={5} style={{ r: 'calc(5px * var(--map-inverse, 1))' }} fill="#0C6B3C" stroke="#fff" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
                 </g>
               )
             })}
@@ -291,7 +331,7 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
               }}
               aria-hidden="true"
               className={`pointer-events-none absolute w-max -translate-x-1/2 -translate-y-1/2 whitespace-nowrap ${l.className ?? ''}`}
-              style={{ left: pct(placed[`label:${l.id}`]?.x ?? l.x, MAP_W), top: pct(placed[`label:${l.id}`]?.y ?? l.y, MAP_H), scale: `${1 / view.s}` }}
+              style={{ left: pct(placed[`label:${l.id}`]?.x ?? l.x, MAP_W), top: pct(placed[`label:${l.id}`]?.y ?? l.y, MAP_H), scale: 'var(--map-inverse, 1)' }}
             >
               {l.text}
             </span>
@@ -311,7 +351,7 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
                 if (e.detail === 0) onSelect(m.id)
               }}
               className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center ${m.className ?? ''}`}
-              style={{ left: pct(placed[m.id]?.x ?? m.x, MAP_W), top: pct(placed[m.id]?.y ?? m.y, MAP_H), scale: `${shrink / view.s}` }}
+              style={{ left: pct(placed[m.id]?.x ?? m.x, MAP_W), top: pct(placed[m.id]?.y ?? m.y, MAP_H), scale: `calc(${shrink} * var(--map-inverse, 1))` }}
             >
               {m.content}
             </button>
@@ -326,14 +366,14 @@ export function BulgariaMap({ markers, onSelect, highlight, label, relief = fals
       {/* the footer (legend) takes its own row on a very narrow phone — the zoom buttons then wrap under it, at the right */}
       <div className="mt-2 flex flex-wrap items-start justify-end gap-2" data-map-control>
         {footer && <div className="min-w-[min(100%,13rem)] flex-1 [overflow-wrap:break-word]">{footer}</div>}
-        <MapButton label={t('map.zoomIn')} onClick={() => zoomButton(1.6)} disabled={view.s >= MAX_SCALE}>
+        <MapButton label={t('map.zoomIn')} onClick={() => zoomButton(1.6)} disabled={layoutScale >= MAX_SCALE}>
           +
         </MapButton>
-        <MapButton label={t('map.zoomOut')} onClick={() => zoomButton(1 / 1.6)} disabled={view.s <= MIN_SCALE}>
+        <MapButton label={t('map.zoomOut')} onClick={() => zoomButton(1 / 1.6)} disabled={layoutScale <= MIN_SCALE}>
           −
         </MapButton>
-        {view.s > 1 && (
-          <MapButton label={t('map.reset')} onClick={() => setView({ s: 1, tx: 0, ty: 0 })}>
+        {layoutScale > 1 && (
+          <MapButton label={t('map.reset')} onClick={resetView}>
             <Icon name="refresh" width="0.9em" height="0.9em" />
           </MapButton>
         )}
