@@ -2,10 +2,10 @@ import { lazy, Suspense, useMemo } from 'react'
 import { fitWords } from '../components/fit'
 import { Link } from 'react-router'
 import { BadgeArt } from '../components/BadgeArt'
-import { HeroFigure, img, Logo } from '../components/Brand'
+import { img, Logo } from '../components/Brand'
 import { Meter } from '../components/ds'
 import { Icon } from '../components/Icon'
-import { BackWall } from '../components/Diorama'
+import './Home.css'
 import { ProfileAvatar, useProfileName } from '../components/ProfileAvatar'
 import { SectionIcon } from '../components/SectionIcon'
 import { UpdateBanner } from '../components/UpdateBanner'
@@ -23,7 +23,6 @@ import { useT } from '../i18n/useT'
 import { sectionById, type SectionId } from '../sections'
 import { activeProfile, useProfiles } from '../store/profiles'
 import { ageToLevel } from '../theme/levels'
-import { useWide } from '../useWide'
 import { ART } from '../world'
 
 // v0.27: its own chunk — the hub's first download does not grow
@@ -70,7 +69,6 @@ export function Home() {
   const played = missions?.filter((mission) => profile.done[mission.id]).length ?? 0
   const badges = missions ? earnedCount(profile.badges, missions) : 0
 
-  const wide = useWide()
   const progressPanel =
     missions && missions.length > 0 ? (
       <ProgressPanel played={played} badges={badges} total={missions.length} />
@@ -109,61 +107,27 @@ export function Home() {
 
       {/* Bottom padding = the floating navigation + a gap + the safe area, so the last tile scrolls fully clear of it. */}
       <div className="flex flex-col px-4 pb-3 short:pb-8 wide:pb-10">
-        {/* 1 + 2. The diorama: a layered back wall (sky → far mountains → clouds → hills), Koren and Raya standing in
-            front of the hills on the slab, a bush in front of them. The slab carries the next mission (and on a
-            computer the progress too — one object, not three cards). */}
-        <section className="relative mt-group [--wall-h:min(12.5rem,52vw)] short:[--wall-h:10rem] wide:[--wall-h:12rem]">
-          <BackWall className="relative mx-3 h-[var(--wall-h)] rounded-t-[1.75rem]" />
-
-          <div className="plinth @container relative z-10 -mt-3 rounded-[var(--radius-stage-v2)] px-card pt-6 pb-4 text-white wide:px-6 wide:pt-7 wide:pb-6">
-            <span className="plinth-top" aria-hidden="true" />
-            {/* Side by side only when the SLAB is wide enough (a container query, not the screen): on a 1024 px tablet
-                with a big system font the plaque goes under the mission instead of squeezing its words. */}
-            <div className="flex flex-col gap-5 @min-[38rem]:grid @min-[38rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @min-[38rem]:items-start @min-[38rem]:gap-6">
-              {missions ? (
-                missions.length ? (
-                  <SlabMission next={next} missions={missions} done={profile.done} />
-                ) : (
-                  <NoMissions />
-                )
-              ) : (
-                <div className="min-h-[10rem]">
-                  {failed && (
-                    <div className="flex flex-col items-center gap-3 pt-4 text-center">
-                      <p role="status" className="text-row">{t('home.loadFailed')}</p>
-                      <Button variant="secondary" onClick={() => window.location.reload()}>{t('home.reload')}</Button>
-                    </div>
-                  )}
-                </div>
-              )}
-              {/* Computer: the progress plaque stands on the slab, beside the mission. */}
-              {wide && progressPanel}
-            </div>
+        <section className="home-adventure relative mx-auto mt-group w-full overflow-hidden rounded-[var(--radius-stage-v2)] text-white">
+          <div className="home-adventure-scene">
+            <p className="home-adventure-greeting">{t('home.greeting.guard')}</p>
           </div>
-
-          {/* The actors: in front of the hills, feet on the slab's top face, a bush in front of them. */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[var(--wall-h)]">
-            <p
-              className="mat-paper edge-light absolute top-3 left-6 w-max max-w-[50%] origin-bottom-left rounded-[1.125rem] rounded-bl-[0.375rem] px-3.5 py-2 text-[length:min(1rem,4.2vw)] leading-snug font-extrabold wide:top-5 wide:left-8 wide:max-w-[min(40%,17rem)]"
-              data-fit-label
-            >
-              {t(`home.greeting.${level}`)}
-            </p>
-            <div className="absolute right-[7%] bottom-[-0.35rem] flex items-end wide:right-[9%]" aria-hidden="true">
-              <div className="relative">
-                <span className="ground absolute -bottom-1 left-1/2 h-3.5 w-[95%] -translate-x-1/2" />
-                <HeroFigure hero="raya" className="relative h-[min(8.25rem,34vw)] short:h-[7rem] wide:h-[10.5rem]" />
+          <div className="home-adventure-mission">
+            {missions ? (
+              missions.length ? (
+                <SlabMission next={next} missions={missions} done={profile.done} />
+              ) : (
+                <NoMissions />
+              )
+            ) : (
+              <div className="min-h-[10rem]">
+                {failed && (
+                  <div className="flex flex-col items-center gap-3 pt-4 text-center">
+                    <p role="status" className="text-row">{t('home.loadFailed')}</p>
+                    <Button variant="secondary" onClick={() => window.location.reload()}>{t('home.reload')}</Button>
+                  </div>
+                )}
               </div>
-              <div className="relative -ml-3">
-                <span className="ground absolute -bottom-1 left-1/2 h-3.5 w-[95%] -translate-x-1/2" />
-                <HeroFigure hero="koren" className="relative h-[min(8.75rem,36vw)] short:h-[7.5rem] wide:h-[11rem]" />
-              </div>
-              {/* Foreground: a bush beside Koren's boots — the nearest layer, in front of the actors. */}
-              <span className="relative -ml-4 mb-[-0.15rem] w-[min(3.25rem,13vw)] shrink-0 wide:w-[4.25rem]">
-                <span className="ground absolute -bottom-1 left-1/2 h-3 w-full -translate-x-1/2" />
-                <img src={img(ART.bush)} alt="" className="relative w-full" />
-              </span>
-            </div>
+            )}
           </div>
         </section>
 
@@ -181,8 +145,8 @@ export function Home() {
           </div>
         </Suspense>
 
-        {/* 3. Phone: the progress panel under the diorama (on a computer it stands on the slab). */}
-        {!wide && progressPanel && <div className="mt-section">{progressPanel}</div>}
+        {/* 3. Progress and rewards below the mission. */}
+        {progressPanel && <div className="mt-section">{progressPanel}</div>}
 
         {/* 4. Worlds to explore: satin tiles, each its own colour, each object on its own little stage. */}
         <section aria-labelledby="worlds" className="mt-section flex flex-col gap-group">
@@ -235,7 +199,7 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
     <Link to={next ? `/mission/${next.id}` : '/collection'} className="slab-link group relative block rounded-[1.5rem] outline-offset-4">
       {/* The medal on a glazed gold disc, standing on the top face and rising out of the slab. */}
       <span
-        className="mat-ceramic-gold absolute -top-[min(3.25rem,13vw)] left-1 z-10 grid size-[min(5.5rem,22vw)] place-items-center wide:-top-[4.25rem] wide:size-[6.5rem]"
+        className="mat-ceramic-gold absolute top-0 left-0 z-10 grid size-[min(5.5rem,22vw)] place-items-center wide:size-[5.5rem]"
       >
         {next ? (
           <BadgeArt icon={next.badge.icon} className="relative size-[84%]" />
@@ -245,8 +209,8 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
       </span>
 
       {/* Next to the medal: what this is and where on the path. */}
-      <span className="flex min-h-[min(2.5rem,10vw)] items-start gap-3 wide:min-h-[2.75rem]">
-        <span className="w-[min(5.5rem,22vw)] shrink-0 wide:w-[6.5rem]" aria-hidden="true" />
+      <span className="flex min-h-[min(5.5rem,22vw)] items-center gap-3">
+        <span className="w-[min(5.5rem,22vw)] shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1 [container-type:inline-size]">
           <span className="text-eyebrow inline-block max-w-full rounded-full bg-green-deep/70 px-2.5 py-1 text-[length:min(0.75rem,3.2vw,8cqw)] whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_0_rgb(255_255_255/0.06)]">
             {next ? t('home.next') : t('home.allDone.caption')}

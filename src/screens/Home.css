@@ -1,0 +1,40 @@
+.home-adventure {
+  max-width: 48rem;
+  container-type: inline-size;
+  background: #096644;
+}
+
+/* The two regions meet at row 636 of the 1536 × 1068 illustration.
+   The mission region can grow with the text size without stretching the figures. */
+.home-adventure-scene,
+.home-adventure-mission {
+  background-image: url('../assets/home-adventure.webp');
+  background-repeat: no-repeat;
+}
+
+.home-adventure-scene {
+  position: relative;
+  aspect-ratio: 1536 / 636;
+  background-size: 100% auto;
+}
+
+.home-adventure-greeting {
+  position: absolute;
+  inset: 5.5% 53.9% auto 2.7%;
+  height: 17%;
+  display: grid;
+  place-items: center;
+  border-radius: 2rem;
+  background: #fafbfb;
+  color: #0c2d10;
+  font-size: 3.65cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.home-adventure-mission {
+  min-height: 28.125cqw;
+  padding: 0 7% max(1.25rem, 3cqw);
+  background-position: bottom;
+  background-size: 100% 247.2222%;
+}
