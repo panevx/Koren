@@ -19,67 +19,66 @@
   line-height: 1;
 }
 
-/* Place the live mission inside the asymmetric clear area of the artwork. */
-.home-adventure-mission {
-  position: absolute;
-  inset: 60% 0 4%;
-}
-.home-mission-link {
-  position: absolute;
-  inset: 0;
-  display: block;
-  line-height: 1.05;
-  font-weight: 900;
-}
-.home-mission-medal {
-  position: absolute;
-  left: 10%;
-  top: 3%;
-  width: 8.5%;
-  aspect-ratio: 1;
-}
-.home-mission-meta {
-  position: absolute;
-  left: 19.5%;
-  top: 9%;
-  width: 29%;
-  display: grid;
-  justify-items: start;
-  gap: .35cqw;
-  font-size: 2.05cqw;
-}
-/* The Bulgarian greeting is already printed on the original artwork. */
+/* The Bulgarian greeting is already printed on the artwork. */
 :lang(bg) > .home-adventure-greeting {
   clip-path: inset(50%);
 }
-.home-mission-title {
+
+.home-adventure-mission {
   position: absolute;
-  inset: 28% 15% auto 20%;
-  height: 29%;
+  inset: 59.5% 0 2.5%;
+}
+.home-mission-link {
   display: grid;
-  align-content: center;
+  height: 100%;
+  grid-template-rows: 29fr 31fr 8fr 32fr;
+  justify-items: center;
+  align-items: center;
   text-align: center;
-  font-size: 3.55cqw;
+  line-height: 1.05;
+  font-weight: 900;
+}
+.home-mission-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.home-mission-medal {
+  width: 7.6cqw;
+  aspect-ratio: 1;
+}
+.home-mission-meta {
+  display: grid;
+  gap: .35cqw;
+  justify-items: center;
+  font-size: 2.9cqw;
+}
+.home-mission-title {
+  max-width: 90%;
+  font-size: 4.85cqw;
+  line-height: 1;
   text-wrap: balance;
 }
-.home-mission-progress {
-  position: absolute;
-  inset: 60% 22% auto 29%;
-  height: 1.4cqw;
-  display: flex;
-  padding: .23cqw;
-  gap: .35cqw;
+.home-mission-progress,
+.home-mission-action {
+  width: 66%;
   border-radius: 100vw;
 }
-.home-mission-link .home-mission-action {
-  position: absolute;
-  inset: 71% 28% 5% 35%;
+.home-mission-progress {
+  grid-row: 3;
+  height: 1.65cqw;
+  display: flex;
+  padding: .25cqw;
+  gap: .4cqw;
+}
+.home-mission-action {
+  grid-row: 4;
+  height: 7.6cqw;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .4em;
-  border-radius: 100vw;
-  font-size: 2.45cqw;
+  gap: .45em;
+  font-size: 3.6cqw;
   white-space: nowrap;
 }
 .home-mission-status {

@@ -195,14 +195,16 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
 
   return (
     <Link to={next ? `/mission/${next.id}` : '/collection'} className="home-mission-link">
-      <span className="home-mission-medal">
-        {next ? <BadgeArt icon={next.badge.icon} className="size-full" /> : <img src={img(ART.trophy)} alt="" className="size-full object-contain" />}
+      <span className="home-mission-heading">
+        <span className="home-mission-medal">
+          {next ? <BadgeArt icon={next.badge.icon} className="size-full" /> : <img src={img(ART.trophy)} alt="" className="size-full object-contain" />}
+        </span>
+        <span className="home-mission-meta">
+          <span className="rounded-full bg-green-deep/70 px-[0.5em] uppercase">{next ? t('home.next') : t('home.allDone.caption')}</span>
+          {chapter && <span>{t('home.chapter', { n: chapter.n, name: l(chapter.title) })}</span>}
+        </span>
       </span>
-      <span className="home-mission-meta">
-        <span className="rounded-full bg-green-deep/70 px-[0.5em] uppercase">{next ? t('home.next') : t('home.allDone.caption')}</span>
-        {chapter && <span>{t('home.chapter', { n: chapter.n, name: l(chapter.title) })}</span>}
-      </span>
-      <span className="home-mission-title" style={{ fontSize: title.length > 50 ? '3cqw' : undefined }}>{title}</span>
+      <span className="home-mission-title" style={{ fontSize: title.length > 32 ? (title.length > 58 ? '3.2cqw' : '3.8cqw') : undefined }}>{title}</span>
 
       {/* Chapter progress as stepping stones set into the slab: gold = played, white = next, empty = still ahead. */}
       {stops.length > 1 && (
@@ -216,7 +218,7 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
         </span>
       )}
 
-      <span className="home-mission-action absolute btn-satin tint-coral text-coral-ink">
+      <span className="home-mission-action btn-satin tint-coral text-coral-ink">
         <Icon name={next ? 'play' : 'star'} className="size-[1em]" />
         <span>{next ? t('home.continue') : t('home.toPassport')}</span>
       </span>
