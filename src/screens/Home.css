@@ -1,27 +1,14 @@
 .home-adventure {
   max-width: 48rem;
+  aspect-ratio: 1504 / 1046;
   container-type: inline-size;
-  background: #096644;
-}
-
-/* The two regions meet at row 636 of the 1536 × 1068 illustration.
-   The mission region can grow with the text size without stretching the figures. */
-.home-adventure-scene,
-.home-adventure-mission::before {
-  background-image: url('../assets/home-adventure.webp');
-  background-repeat: no-repeat;
-}
-
-.home-adventure-scene {
-  position: relative;
-  aspect-ratio: 1536 / 636;
-  background-size: 100% auto;
+  background: #096644 url('../assets/home-adventure.webp') center / contain no-repeat;
 }
 
 .home-adventure-greeting {
   position: absolute;
-  inset: 5.5% 53.9% auto 2.7%;
-  height: 17%;
+  inset: 3.3% 53.9% auto 2.7%;
+  height: 10%;
   display: grid;
   place-items: center;
   border-radius: 2rem;
@@ -32,30 +19,83 @@
   line-height: 1;
 }
 
+/* Place the live mission inside the asymmetric clear area of the artwork. */
 .home-adventure-mission {
-  position: relative;
-  isolation: isolate;
-  min-height: 28.125cqw;
-  padding: 0 7% max(1.25rem, 3cqw);
-  background-color: #096b44;
-}
-
-/* Anchor the original lower 432 rows at their natural proportions.
-   Additional content height extends only the plain green area above them. */
-.home-adventure-mission::before {
-  content: '';
   position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  aspect-ratio: 1536 / 432;
-  background-size: 100% auto;
-  background-position: bottom;
-  mask-image: linear-gradient(transparent, black 18%);
-  pointer-events: none;
+  inset: 60% 0 4%;
 }
-
-/* The foliage extends about 18% inward at the bottom corners.
-   The panel already supplies 7% padding on each side. */
-.home-mission-control {
-  margin-inline: 14cqw;
+.home-mission-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  line-height: 1.05;
+  font-weight: 900;
+}
+.home-mission-medal {
+  position: absolute;
+  left: 10%;
+  top: 3%;
+  width: 8.5%;
+  aspect-ratio: 1;
+}
+.home-mission-meta {
+  position: absolute;
+  left: 19.5%;
+  top: 9%;
+  width: 29%;
+  display: grid;
+  justify-items: start;
+  gap: .35cqw;
+  font-size: 2.05cqw;
+}
+/* The Bulgarian greeting is already printed on the original artwork. */
+:lang(bg) > .home-adventure-greeting {
+  clip-path: inset(50%);
+}
+.home-mission-title {
+  position: absolute;
+  inset: 28% 15% auto 20%;
+  height: 29%;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-size: 3.55cqw;
+  text-wrap: balance;
+}
+.home-mission-progress {
+  position: absolute;
+  inset: 60% 22% auto 29%;
+  height: 1.4cqw;
+  display: flex;
+  padding: .23cqw;
+  gap: .35cqw;
+  border-radius: 100vw;
+}
+.home-mission-link .home-mission-action {
+  position: absolute;
+  inset: 71% 28% 5% 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  border-radius: 100vw;
+  font-size: 2.45cqw;
+  white-space: nowrap;
+}
+.home-mission-status {
+  position: absolute;
+  inset: 27% 23% 4% 29%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4cqw;
+  text-align: center;
+}
+.home-mission-status > * {
+  font-size: 2.3cqw;
+  line-height: 1.1;
+  margin: 0;
+  min-height: 0;
+  padding-block: .3cqw;
 }

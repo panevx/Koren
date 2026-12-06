@@ -108,9 +108,7 @@ export function Home() {
       {/* Bottom padding = the floating navigation + a gap + the safe area, so the last tile scrolls fully clear of it. */}
       <div className="flex flex-col px-4 pb-3 short:pb-8 wide:pb-10">
         <section className="home-adventure relative mx-auto mt-group w-full overflow-hidden rounded-[var(--radius-stage-v2)] text-white">
-          <div className="home-adventure-scene">
-            <p className="home-adventure-greeting">{t('home.greeting.guard')}</p>
-          </div>
+          <p className="home-adventure-greeting">{t('home.greeting.guard')}</p>
           <div className="home-adventure-mission">
             {missions ? (
               missions.length ? (
@@ -119,9 +117,9 @@ export function Home() {
                 <NoMissions />
               )
             ) : (
-              <div className="min-h-[10rem]">
+              <div>
                 {failed && (
-                  <div className="flex flex-col items-center gap-3 pt-4 text-center">
+                  <div className="home-mission-status">
                     <p role="status" className="text-row">{t('home.loadFailed')}</p>
                     <Button variant="secondary" onClick={() => window.location.reload()}>{t('home.reload')}</Button>
                   </div>
@@ -170,7 +168,7 @@ export function Home() {
 function NoMissions() {
   const t = useT()
   return (
-    <Link to="/map" className="group block rounded-[1.5rem] pt-2 outline-offset-4">
+    <Link to="/map" className="home-mission-status">
       <span className="text-eyebrow inline-block rounded-full bg-green-deep/75 px-2.5 py-1 text-white">{t('empty.caption')}</span>
       <span className="text-headline mt-2 block">{t('empty.title')}</span>
       <span className="text-meta mt-1.5 block font-extrabold text-white">{t('empty.text')}</span>
@@ -196,60 +194,31 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
   const title = next ? l(next.title) : t('home.allDone')
 
   return (
-    <Link to={next ? `/mission/${next.id}` : '/collection'} className="slab-link group relative block rounded-[1.5rem] outline-offset-4">
-      {/* The medal on a glazed gold disc, standing on the top face and rising out of the slab. */}
-      <span
-        className="mat-ceramic-gold absolute top-0 left-0 z-10 grid size-[min(5.5rem,22vw)] place-items-center wide:size-[5.5rem]"
-      >
-        {next ? (
-          <BadgeArt icon={next.badge.icon} className="relative size-[84%]" />
-        ) : (
-          <img src={img(ART.trophy)} alt="" className="pop-3d relative size-[84%] object-contain" />
-        )}
+    <Link to={next ? `/mission/${next.id}` : '/collection'} className="home-mission-link">
+      <span className="home-mission-medal">
+        {next ? <BadgeArt icon={next.badge.icon} className="size-full" /> : <img src={img(ART.trophy)} alt="" className="size-full object-contain" />}
       </span>
-
-      {/* Next to the medal: what this is and where on the path. */}
-      <span className="flex min-h-[min(5.5rem,22vw)] items-center gap-3">
-        <span className="w-[min(5.5rem,22vw)] shrink-0" aria-hidden="true" />
-        <span className="min-w-0 flex-1 [container-type:inline-size]">
-          <span className="text-eyebrow inline-block max-w-full rounded-full bg-green-deep/70 px-2.5 py-1 text-[length:min(0.75rem,3.2vw,8cqw)] whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_0_rgb(255_255_255/0.06)]">
-            {next ? t('home.next') : t('home.allDone.caption')}
-          </span>
-          {chapter && <span className="text-meta mt-1 block font-extrabold text-white" data-fit-label>{t('home.chapter', { n: chapter.n, name: l(chapter.title) })}</span>}
-        </span>
+      <span className="home-mission-meta">
+        <span className="rounded-full bg-green-deep/70 px-[0.5em] uppercase">{next ? t('home.next') : t('home.allDone.caption')}</span>
+        {chapter && <span>{t('home.chapter', { n: chapter.n, name: l(chapter.title) })}</span>}
       </span>
-
-      {/* The title — the largest type on the screen, the whole width of the slab. */}
-      <span className="mt-2.5 block [container-type:inline-size]">
-        <span
-          className="block leading-[1.05] font-black tracking-[-0.02em] [text-shadow:0_1px_0_rgb(0_40_20/0.25)]"
-          data-fit-label
-          style={fitWords(title, 'min(1.875rem,7.8vw)', 0.66)}
-        >
-          {title}
-        </span>
-      </span>
+      <span className="home-mission-title" style={{ fontSize: title.length > 50 ? '3cqw' : undefined }}>{title}</span>
 
       {/* Chapter progress as stepping stones set into the slab: gold = played, white = next, empty = still ahead. */}
       {stops.length > 1 && (
-        <span className="home-mission-control well-on-tint relative mt-3 flex items-center gap-[3px] rounded-full p-[3px]" role="img" aria-label={t('home.chapterProgress', { done: doneInChapter, total: stops.length })}>
+        <span className="home-mission-progress well-on-tint" role="img" aria-label={t('home.chapterProgress', { done: doneInChapter, total: stops.length })}>
           {stops.map((id) => (
             <span
               key={id}
-              className={`h-1.5 flex-1 rounded-full ${done[id] ? 'fill-satin tint-gold' : id === next?.id ? 'bg-white shadow-[0_0_6px_rgb(255_255_255/0.55)]' : 'bg-white/10'}`}
+              className={`h-full flex-1 rounded-full ${done[id] ? 'fill-satin tint-gold' : id === next?.id ? 'bg-white shadow-[0_0_6px_rgb(255_255_255/0.55)]' : 'bg-white/10'}`}
             />
           ))}
         </span>
       )}
 
-      <span className="home-mission-control btn-satin tint-coral edge-light relative mt-3.5 flex min-h-[var(--tap)] items-center rounded-full px-3 text-coral-ink [container-type:inline-size]">
-        {/* Let long translations wrap inside the space between the shrubs. */}
-        <span className="flex w-full items-center justify-center gap-[0.45em] py-1 text-center text-[length:clamp(0.875rem,7cqw,1.0625rem)] leading-tight font-black">
-          <span className="grid size-[1.9em] shrink-0 place-items-center rounded-full bg-coral-ink/10 shadow-[inset_0_1px_2px_rgb(74_20_16/0.2),0_1px_0_rgb(255_255_255/0.3)]">
-            <Icon name={next ? 'play' : 'star'} className="size-[1.1em]" />
-          </span>
-          <span>{next ? t('home.continue') : t('home.toPassport')}</span>
-        </span>
+      <span className="home-mission-action absolute btn-satin tint-coral text-coral-ink">
+        <Icon name={next ? 'play' : 'star'} className="size-[1em]" />
+        <span>{next ? t('home.continue') : t('home.toPassport')}</span>
       </span>
     </Link>
   )
