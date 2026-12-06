@@ -1,9 +1,10 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import { Home } from './screens/Home'
 import { Welcome } from './screens/Welcome'
+import { BottomNav } from './components/BottomNav'
 import { MotionRoot } from './motion'
-import { Screen, useTitle } from './components/ui'
+import { Screen, SharedNavigation, useTitle } from './components/ui'
 import { useT } from './i18n/useT'
 import { appPages, canonicalPage } from './routes'
 import { useSettings } from './store/settings'
@@ -79,6 +80,17 @@ function NotFound() {
   )
 }
 
+function NavigationLayout() {
+  return (
+    <SharedNavigation.Provider value={true}>
+      <div>
+        <Suspense fallback={<Loading />}><Outlet /></Suspense>
+        <BottomNav refined />
+      </div>
+    </SharedNavigation.Provider>
+  )
+}
+
 export function AppRoutes() {
   const { pathname, search, hash } = useLocation()
   const canonical = canonicalPage(pathname)
@@ -88,20 +100,22 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<FirstVisitOnly><Welcome /></FirstVisitOnly>} />
         <Route path={appPages.age} element={<AgeSelect />} />
-        <Route path={appPages.home} element={<Home />} />
+        <Route element={<NavigationLayout />}>
+          <Route path={appPages.home} element={<Home />} />
+          <Route path={appPages.map} element={<MapScreen />} />
+          <Route path={appPages.timeline} element={<Timeline />} />
+          <Route path={appPages.missions} element={<Adventure />} />
+          <Route path={appPages.collection} element={<Passport />} />
+          <Route path={appPages.fame} element={<Fame />} />
+          <Route path={appPages.shop} element={<Shop />} />
+          <Route path={appPages.practice} element={<Practice />} />
+          <Route path="/topic/:id" element={<MissionList topic />} />
+        </Route>
         <Route path={appPages.sign} element={<SignSelect />} />
         <Route path={appPages.who} element={<WhoPlays />} />
         <Route path={appPages.parents} element={<Parents />} />
         <Route path={appPages.settings} element={<Navigate to="/parents" replace />} />
-        <Route path={appPages.map} element={<MapScreen />} />
-        <Route path={appPages.timeline} element={<Timeline />} />
-        <Route path={appPages.missions} element={<Adventure />} />
         <Route path="/mission/:id" element={<Mission />} />
-        <Route path={appPages.collection} element={<Passport />} />
-        <Route path={appPages.fame} element={<Fame />} />
-        <Route path={appPages.shop} element={<Shop />} />
-        <Route path={appPages.practice} element={<Practice />} />
-        <Route path="/topic/:id" element={<MissionList topic />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>

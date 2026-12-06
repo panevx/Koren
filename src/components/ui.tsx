@@ -1,13 +1,14 @@
 import { fitWords } from './fit'
-import { useEffect, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, type ComponentProps, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { useT } from '../i18n/useT'
-import { m, pageEnter } from '../motion'
 import { BottomNav } from './BottomNav'
 import { Icon } from './Icon'
 
+export const SharedNavigation = createContext(false)
+
 /**
- * Phone-width column, centred on tablets and laptops. Every screen slides in softly.
+ * Phone-width column, centred on tablets and laptops. Screen content is visible on the first frame.
  * The navigation is rendered OUTSIDE the animated column: a transformed ancestor would break its `position: fixed`.
  * - `nav`: shows the navigation (bottom pill, side rail on a sideways phone, side bar on a computer).
  * - `wide`: on a computer the screen may use the whole width next to the side bar (it lays itself out in columns);
@@ -27,14 +28,15 @@ export function Screen({
   /** v0.26: the lit "Depth 0" background (sunlight top-left, sky top-right) and the refined navigation. On by default. */
   atmosphere?: boolean
 }) {
+  const sharedNav = useContext(SharedNavigation)
   return (
     <div
       className={`min-h-dvh overflow-x-clip bg-cream ${atmosphere ? 'atmosphere' : ''} ${nav ? 'has-bottom-nav short:pl-[calc(5.25rem+env(safe-area-inset-left))] wide:pl-[calc(var(--rail)+1rem)]' : ''}`}
     >
-      <m.main {...pageEnter} className={`mx-auto flex min-h-dvh w-full max-w-md flex-col ${wide ? 'wide:max-w-6xl wide:px-4' : ''} ${className}`}>
+      <main className={`mx-auto flex min-h-dvh w-full max-w-md flex-col ${wide ? 'wide:max-w-6xl wide:px-4' : ''} ${className}`}>
         {children}
-      </m.main>
-      {nav && <BottomNav refined={atmosphere} />}
+      </main>
+      {nav && !sharedNav && <BottomNav refined={atmosphere} />}
     </div>
   )
 }

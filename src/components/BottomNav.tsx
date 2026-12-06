@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import type { TKey } from '../i18n'
 import { useT } from '../i18n/useT'
@@ -11,12 +11,6 @@ const ITEMS: readonly { to: string; label: TKey; art: string; round?: boolean }[
   { to: '/missions', label: 'nav.missions', art: 'tiles/missions.webp' },
   { to: '/collection', label: 'nav.collection', art: 'tiles/collection.webp' },
 ]
-
-/**
- * The navigation bar is mounted again on every screen, so the sliding highlight remembers where it was:
- * it starts at the previous tab and glides to the new one (CSS transform only).
- */
-let lastIndex = 0
 
 /**
  * Navigation — part of the game, not a toolbar:
@@ -39,14 +33,6 @@ export function BottomNav({ refined = false }: { refined?: boolean }) {
   const t = useT()
   const { pathname } = useLocation()
   const active = ITEMS.findIndex((it) => pathname === it.to || pathname.startsWith(it.to + '/'))
-  const [at, setAt] = useState(active >= 0 ? lastIndex : -1)
-  useEffect(() => {
-    if (active < 0) return
-    // next frame: let the browser paint the old position first, then glide
-    const id = requestAnimationFrame(() => setAt(active))
-    lastIndex = active
-    return () => cancelAnimationFrame(id)
-  }, [active])
 
   return (
     <nav
@@ -62,15 +48,15 @@ export function BottomNav({ refined = false }: { refined?: boolean }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[calc(100%+1.75rem)] bg-[linear-gradient(to_top,var(--color-cream)_0%,rgb(248_245_237/0.92)_45%,rgb(248_245_237/0)_100%)] short:hidden wide:hidden"
         />
       )}
-      <div className={`${refined ? 'mat-glass edge-light' : 'bg-white shadow-float'} pointer-events-auto relative mx-auto max-w-sm rounded-full px-2 py-1.5 short:w-[4.75rem] short:rounded-[2.25rem] short:px-1 short:py-2 wide:flex wide:h-full wide:max-w-none wide:flex-col wide:gap-6 wide:rounded-[var(--radius-stage)] wide:px-3 wide:py-6`}>
+      <div className={`${refined ? 'mat-paper edge-light shadow-float' : 'bg-white shadow-float'} pointer-events-auto relative mx-auto max-w-sm rounded-full px-2 py-1.5 short:w-[4.75rem] short:rounded-[2.25rem] short:px-1 short:py-2 wide:flex wide:h-full wide:max-w-none wide:flex-col wide:gap-6 wide:rounded-[var(--radius-stage)] wide:px-3 wide:py-6`}>
         <Logo size="sm" className="mx-auto hidden h-14 wide:block" />
         <ul className="relative grid grid-cols-4 short:grid-cols-1 short:gap-1 wide:grid-cols-1 wide:gap-2">
           {/* The sliding highlight under the active tab. One cell = 100% of its own size, so translate by the index. */}
-          {at >= 0 && (
+          {active >= 0 && (
             <li
               aria-hidden="true"
-              className="nav-hl pointer-events-none absolute top-0 left-0 transition-transform duration-500 ease-[var(--ease-spring)]"
-              style={{ '--i': at } as CSSProperties}
+              className="nav-hl pointer-events-none absolute top-0 left-0 transition-transform duration-200 ease-out"
+              style={{ '--i': active } as CSSProperties}
             >
               <span className={`block size-full rounded-full wide:rounded-[1.25rem] ${refined ? 'nav-marker' : 'bg-green-soft'}`} />
             </li>
@@ -91,7 +77,7 @@ export function BottomNav({ refined = false }: { refined?: boolean }) {
                       src={img(art)}
                       alt=""
                       draggable={false}
-                      className={`size-9 object-contain transition-transform duration-500 ease-[var(--ease-spring)] wide:size-11 ${round ? 'rounded-full bg-gold-soft' : ''} ${
+                      className={`size-9 object-contain transition-transform duration-200 ease-out wide:size-11 ${round ? 'rounded-full bg-gold-soft' : ''} ${
                         isActive ? 'pop-3d -translate-y-1.5 scale-125 wide:translate-y-0 wide:scale-110' : 'opacity-80 saturate-[0.7] group-hover:opacity-100'
                       }`}
                     />

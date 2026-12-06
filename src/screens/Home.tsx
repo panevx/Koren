@@ -20,7 +20,6 @@ import { useMissions } from '../content/useMissions'
 import { useProgress, useUnlockAll } from '../content/useProgress'
 import type { TKey } from '../i18n'
 import { useT } from '../i18n/useT'
-import { bouncy, m, settle, stagger } from '../motion'
 import { sectionById, type SectionId } from '../sections'
 import { activeProfile, useProfiles } from '../store/profiles'
 import { ageToLevel } from '../theme/levels'
@@ -144,24 +143,21 @@ export function Home() {
 
           {/* The actors: in front of the hills, feet on the slab's top face, a bush in front of them. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[var(--wall-h)]">
-            <m.p
-              initial={{ opacity: 0, scale: 0.88, x: -8 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ ...bouncy, delay: 0.35 }}
+            <p
               className="mat-paper edge-light absolute top-3 left-6 w-max max-w-[50%] origin-bottom-left rounded-[1.125rem] rounded-bl-[0.375rem] px-3.5 py-2 text-[length:min(1rem,4.2vw)] leading-snug font-extrabold wide:top-5 wide:left-8 wide:max-w-[min(40%,17rem)]"
               data-fit-label
             >
               {t(`home.greeting.${level}`)}
-            </m.p>
+            </p>
             <div className="absolute right-[7%] bottom-[-0.35rem] flex items-end wide:right-[9%]" aria-hidden="true">
-              <m.div initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...bouncy, delay: 0.1 }} className="relative">
+              <div className="relative">
                 <span className="ground absolute -bottom-1 left-1/2 h-3.5 w-[95%] -translate-x-1/2" />
-                <HeroFigure hero="raya" className="anim-bob relative h-[min(8.25rem,34vw)] short:h-[7rem] wide:h-[10.5rem]" />
-              </m.div>
-              <m.div initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...bouncy, delay: 0.2 }} className="relative -ml-3">
+                <HeroFigure hero="raya" className="relative h-[min(8.25rem,34vw)] short:h-[7rem] wide:h-[10.5rem]" />
+              </div>
+              <div className="relative -ml-3">
                 <span className="ground absolute -bottom-1 left-1/2 h-3.5 w-[95%] -translate-x-1/2" />
-                <HeroFigure hero="koren" className="anim-bob-late relative h-[min(8.75rem,36vw)] short:h-[7.5rem] wide:h-[11rem]" />
-              </m.div>
+                <HeroFigure hero="koren" className="relative h-[min(8.75rem,36vw)] short:h-[7.5rem] wide:h-[11rem]" />
+              </div>
               {/* Foreground: a bush beside Koren's boots — the nearest layer, in front of the actors. */}
               <span className="relative -ml-4 mb-[-0.15rem] w-[min(3.25rem,13vw)] shrink-0 wide:w-[4.25rem]">
                 <span className="ground absolute -bottom-1 left-1/2 h-3 w-full -translate-x-1/2" />
@@ -193,13 +189,13 @@ export function Home() {
           <h2 id="worlds" className="text-headline px-1">
             {t('home.worlds')}
           </h2>
-          <m.ul variants={stagger} initial="hidden" animate="show" className="grid grid-cols-2 gap-group wide:grid-cols-4 wide:gap-4">
+          <ul className="grid grid-cols-2 gap-group wide:grid-cols-4 wide:gap-4">
             {WORLDS.map((w) => (
-              <m.li key={w.id} variants={settle}>
+              <li key={w.id}>
                 <World world={w} missions={missions} done={profile.done} showDesc={level === 'guard'} />
-              </m.li>
+              </li>
             ))}
-          </m.ul>
+          </ul>
         </section>
       </div>
     </Screen>
@@ -238,10 +234,7 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
   return (
     <Link to={next ? `/mission/${next.id}` : '/collection'} className="slab-link group relative block rounded-[1.5rem] outline-offset-4">
       {/* The medal on a glazed gold disc, standing on the top face and rising out of the slab. */}
-      <m.span
-        initial={{ y: 14, scale: 0.88 }}
-        animate={{ y: 0, scale: 1 }}
-        transition={{ ...bouncy, delay: 0.25 }}
+      <span
         className="mat-ceramic-gold absolute -top-[min(3.25rem,13vw)] left-1 z-10 grid size-[min(5.5rem,22vw)] place-items-center wide:-top-[4.25rem] wide:size-[6.5rem]"
       >
         {next ? (
@@ -249,7 +242,7 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
         ) : (
           <img src={img(ART.trophy)} alt="" className="pop-3d relative size-[84%] object-contain" />
         )}
-      </m.span>
+      </span>
 
       {/* Next to the medal: what this is and where on the path. */}
       <span className="flex min-h-[min(2.5rem,10vw)] items-start gap-3 wide:min-h-[2.75rem]">

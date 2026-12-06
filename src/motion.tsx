@@ -24,9 +24,6 @@ export function MotionRoot({ children }: { children: ReactNode }) {
   )
 }
 
-/** A screen sliding in. */
-export const pageEnter = { initial: { opacity: 0.4, y: 18 }, animate: { opacity: 1, y: 0 } } as const
-
 /** Parent + children that pop in one after another. */
 export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } } } as const
 export const rise = { hidden: { opacity: 0, y: 18, scale: 0.95 }, show: { opacity: 1, y: 0, scale: 1 } } as const
