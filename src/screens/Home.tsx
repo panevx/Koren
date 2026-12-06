@@ -115,7 +115,7 @@ export function Home() {
         <section className="relative mt-group [--wall-h:min(12.5rem,52vw)] short:[--wall-h:10rem] wide:[--wall-h:12rem]">
           <BackWall className="relative mx-3 h-[var(--wall-h)] rounded-t-[1.75rem]" />
 
-          <div className="plinth edge-light @container relative z-10 -mt-3 rounded-[var(--radius-stage-v2)] px-card pt-6 pb-4 text-white wide:px-6 wide:pt-7 wide:pb-6">
+          <div className="plinth @container relative z-10 -mt-3 rounded-[var(--radius-stage-v2)] px-card pt-6 pb-4 text-white wide:px-6 wide:pt-7 wide:pb-6">
             <span className="plinth-top" aria-hidden="true" />
             {/* Side by side only when the SLAB is wide enough (a container query, not the screen): on a 1024 px tablet
                 with a big system font the plaque goes under the mission instead of squeezing its words. */}

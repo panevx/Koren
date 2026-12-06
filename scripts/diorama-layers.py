@@ -9,14 +9,14 @@ walk down from the top and find the first pixel that differs clearly from the sk
 Everything below the line is opaque; a 3 px ramp keeps the painted edge soft. The result is checked: the cut must
 follow one continuous line (after the slope limit no column more than 3 px from its neighbour) and lie in the band where the hills are.
 
-    python3 scripts/diorama-layers.py   → public/img/world/diorama-hills.webp (RGBA)
+    python3 scripts/diorama-layers.py   → design/diorama/hills-960.webp (RGBA)
 """
 from pathlib import Path
 from PIL import Image
 import numpy as np
 
 SRC = Path('public/img/world/hills-v02.webp')
-OUT = Path('public/img/world/diorama-hills.webp')
+OUT = Path('design/diorama/hills-960.webp')
 
 im = np.asarray(Image.open(SRC).convert('RGB')).astype(np.float32)
 h, w, _ = im.shape

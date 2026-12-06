@@ -139,9 +139,7 @@ export default defineConfig(({ mode }) => ({
           'img/tiles/*.webp',
           'img/levels/*.webp',
           `img/${ART.hills}`,
-          // v0.26: the hub diorama's other layers (the first screen must look the same offline).
-          `img/${ART.hillsNear}`,
-          `img/${ART.cloud}`,
+          `img/${ART.diorama}`,
           `img/${ART.bush}`,
         ],
         navigateFallback: 'index.html',
