@@ -232,7 +232,7 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
 
       {/* Chapter progress as stepping stones set into the slab: gold = played, white = next, empty = still ahead. */}
       {stops.length > 1 && (
-        <span className="well-on-tint relative mt-3 flex items-center gap-[3px] rounded-full p-[3px]" role="img" aria-label={t('home.chapterProgress', { done: doneInChapter, total: stops.length })}>
+        <span className="home-mission-control well-on-tint relative mt-3 flex items-center gap-[3px] rounded-full p-[3px]" role="img" aria-label={t('home.chapterProgress', { done: doneInChapter, total: stops.length })}>
           {stops.map((id) => (
             <span
               key={id}
@@ -242,13 +242,13 @@ function SlabMission({ next, missions, done }: { next: MissionSummary | undefine
         </span>
       )}
 
-      <span className="btn-satin tint-coral edge-light relative mt-3.5 flex min-h-[var(--tap)] items-center rounded-full px-3 text-coral-ink [container-type:inline-size]">
-        {/* One line at every width: the size follows the button (≈ 19 em of icon + words), capped at 1.0625rem. */}
-        <span className="flex w-full items-center justify-center gap-[0.55em] text-[length:min(1.0625rem,5.4cqw)] leading-tight font-black whitespace-nowrap">
+      <span className="home-mission-control btn-satin tint-coral edge-light relative mt-3.5 flex min-h-[var(--tap)] items-center rounded-full px-3 text-coral-ink [container-type:inline-size]">
+        {/* Let long translations wrap inside the space between the shrubs. */}
+        <span className="flex w-full items-center justify-center gap-[0.45em] py-1 text-center text-[length:clamp(0.875rem,7cqw,1.0625rem)] leading-tight font-black">
           <span className="grid size-[1.9em] shrink-0 place-items-center rounded-full bg-coral-ink/10 shadow-[inset_0_1px_2px_rgb(74_20_16/0.2),0_1px_0_rgb(255_255_255/0.3)]">
             <Icon name={next ? 'play' : 'star'} className="size-[1.1em]" />
           </span>
-          {next ? t('home.continue') : t('home.toPassport')}
+          <span>{next ? t('home.continue') : t('home.toPassport')}</span>
         </span>
       </span>
     </Link>

@@ -7,7 +7,7 @@
 /* The two regions meet at row 636 of the 1536 × 1068 illustration.
    The mission region can grow with the text size without stretching the figures. */
 .home-adventure-scene,
-.home-adventure-mission {
+.home-adventure-mission::before {
   background-image: url('../assets/home-adventure.webp');
   background-repeat: no-repeat;
 }
@@ -33,8 +33,29 @@
 }
 
 .home-adventure-mission {
+  position: relative;
+  isolation: isolate;
   min-height: 28.125cqw;
   padding: 0 7% max(1.25rem, 3cqw);
+  background-color: #096b44;
+}
+
+/* Anchor the original lower 432 rows at their natural proportions.
+   Additional content height extends only the plain green area above them. */
+.home-adventure-mission::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  aspect-ratio: 1536 / 432;
+  background-size: 100% auto;
   background-position: bottom;
-  background-size: 100% 247.2222%;
+  mask-image: linear-gradient(transparent, black 18%);
+  pointer-events: none;
+}
+
+/* The foliage extends about 18% inward at the bottom corners.
+   The panel already supplies 7% padding on each side. */
+.home-mission-control {
+  margin-inline: 14cqw;
 }
