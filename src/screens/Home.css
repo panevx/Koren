@@ -39,11 +39,18 @@
   font-weight: 900;
 }
 .home-mission-heading {
+  position: absolute;
+  inset-inline-start: 2%;
+  top: -11%;
+  transform: translateY(-50%);
+  width: 42%;
+  justify-content: center;
   display: flex;
   align-items: center;
   gap: 1.4cqw;
 }
 .home-mission-medal {
+  flex-shrink: 0;
   width: 7.6cqw;
   aspect-ratio: 1;
 }
@@ -51,9 +58,10 @@
   display: grid;
   gap: .35cqw;
   justify-items: center;
-  font-size: 2.9cqw;
+  font-size: 2.7cqw;
 }
 .home-mission-title {
+  grid-row: 2;
   max-width: 90%;
   font-size: 4.85cqw;
   line-height: 1;
