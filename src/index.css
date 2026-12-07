@@ -938,13 +938,33 @@ main.welcome-screen {
 .welcome-art {
   position: relative;
   flex: 1 0 52svh;
+  container: welcome-art / size;
 }
-.welcome-art img {
+.welcome-art::before {
+  content: '';
   position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  inset: 0;
+  background: center 55% / cover no-repeat url('/img/welcome/nevsky-portrait.webp');
+}
+@container welcome-art (min-aspect-ratio: 13/20) {
+  .welcome-art::before {
+    background-image: url('/img/welcome/nevsky-3x4.webp');
+  }
+}
+@container welcome-art (min-aspect-ratio: 13/15) {
+  .welcome-art::before {
+    background-image: url('/img/welcome/nevsky-square.webp');
+  }
+}
+@container welcome-art (min-aspect-ratio: 15/13) {
+  .welcome-art::before {
+    background-image: url('/img/welcome/nevsky-4x3.webp');
+  }
+}
+@container welcome-art (min-aspect-ratio: 20/13) {
+  .welcome-art::before {
+    background-image: url('/img/welcome/nevsky-landscape.webp');
+  }
 }
 .welcome-controls {
   position: relative;
@@ -964,10 +984,6 @@ main.welcome-screen {
   .welcome-art {
     position: absolute;
     inset: 0;
-  }
-  .welcome-art img {
-    object-fit: cover;
-    object-position: center 55%;
   }
   .welcome-controls {
     width: min(41%, 28rem);

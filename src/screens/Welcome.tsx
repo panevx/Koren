@@ -15,10 +15,7 @@ export function Welcome() {
 
   return (
     <Screen atmosphere={false} className="welcome-screen">
-      <picture className="welcome-art">
-        <source media="(orientation: landscape)" srcSet={`${import.meta.env.BASE_URL}img/welcome/nevsky-landscape.webp`} />
-        <img src={`${import.meta.env.BASE_URL}img/welcome/nevsky-portrait.webp`} alt="" fetchPriority="high" />
-      </picture>
+      <div className="welcome-art" aria-hidden="true" />
 
       <div className="welcome-controls mat-paper flex flex-col gap-3 px-5 py-4 [container-type:inline-size]">
         <Ornamented>
