@@ -12,6 +12,8 @@ import { FAME } from '../content/fame'
 /** Images the interface itself uses (paths inside public/img). */
 export const UI_IMAGES: readonly string[] = [
   ...Object.keys(imageWidths).map(path => 'detail/' + path),
+  'welcome/nevsky-landscape.webp',
+  'welcome/nevsky-portrait.webp',
   'logo/lion-banner.webp',
   'logo/lion-horizontal-16x9.webp',
   'logo/lion-icon.webp',
