@@ -929,3 +929,50 @@ body {
 .foil {
   filter: sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.02) drop-shadow(0 1px 0 rgb(0 0 0 / 0.35));
 }
+
+main.welcome-screen {
+  position: relative;
+  max-width: none;
+  background: #30205e;
+}
+.welcome-art {
+  position: relative;
+  flex: 1 0 52svh;
+}
+.welcome-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.welcome-controls {
+  position: relative;
+  align-items: stretch;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.welcome-controls > * {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+@media (orientation: landscape) {
+  main.welcome-screen {
+    justify-content: flex-end;
+    min-height: max(100dvh, 18rem);
+  }
+  .welcome-art {
+    position: absolute;
+    inset: 0;
+  }
+  .welcome-art img {
+    object-fit: cover;
+    object-position: center 55%;
+  }
+  .welcome-controls {
+    width: min(41%, 28rem);
+    margin: 1rem;
+    margin-left: max(1rem, env(safe-area-inset-left));
+    border-radius: 1.5rem;
+  }
+}
