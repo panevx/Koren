@@ -14,13 +14,13 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Логото на Корен с лъв в народна носия и крепост на зелен хълм." />
+    <meta property="og:image:alt" content="Логото на KOREN с дървесни корени. Корен и Рая пред храм-паметника „Свети Александър Невски“." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="KOREN" />
     <meta name="twitter:description" content="Далеч от България. Близо до корените си." />
     <meta name="twitter:image" content="https://panevx.github.io/Koren/koren-og.jpg" />
-    <meta name="twitter:image:alt" content="Логото на Корен с лъв в народна носия и крепост на зелен хълм." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="twitter:image:alt" content="Логото на KOREN с дървесни корени. Корен и Рая пред храм-паметника „Свети Александър Невски“." />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png" />
     <title>KOREN</title>
     <script>
@@ -29,7 +29,7 @@
       ;(function () {
         try {
           if (document.querySelector('link[rel="preload"][as="image"]')) return
-          var base = document.querySelector('link[rel="icon"]').href.replace(/favicon\.svg$/, '')
+          var base = new URL('./', document.querySelector('link[rel="icon"]').href).href
           var root = new URL(base).pathname.replace(/\/$/, '').toLowerCase()
           var path = location.pathname.replace(/\/$/, '').toLowerCase()
           if (path !== root && path !== root + '/home') return

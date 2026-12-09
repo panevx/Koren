@@ -131,8 +131,8 @@ export default defineConfig(({ mode }) => ({
         globPatterns: [
           '**/*.{js,css,woff2}',
           'index.html',
-          'favicon.svg',
-          'img/logo/lion-icon.webp',
+          'favicon.png',
+          'img/logo/koren-roots.webp',
           'img/ornaments/*.webp',
           'img/heroes/*-wave.webp',
           'img/heroes/*-joy.webp',

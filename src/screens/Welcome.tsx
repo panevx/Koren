@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import { Flag, Ornamented } from '../components/Brand'
+import { Flag, Logo, Ornamented } from '../components/Brand'
 import { Icon } from '../components/Icon'
 import { Button, Screen, useTitle } from '../components/ui'
 import { LANGS } from '../i18n'
@@ -15,7 +15,9 @@ export function Welcome() {
 
   return (
     <Screen atmosphere={false} className="welcome-screen">
-      <div className="welcome-art" aria-hidden="true" />
+      <div className="welcome-art">
+        <Logo className="welcome-brand h-auto brightness-0 invert drop-shadow-md" />
+      </div>
 
       <div className="welcome-controls mat-paper flex flex-col gap-3 px-5 py-4 [container-type:inline-size]">
         <Ornamented>

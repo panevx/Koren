@@ -46,7 +46,7 @@ export function Passport() {
       <div className="flex flex-col gap-5 px-4 pb-3 short:pb-8 wide:grid wide:grid-cols-[minmax(0,min(19rem,50%))_minmax(0,1fr)] wide:items-start wide:gap-8 wide:pb-10">
         <div className="flex flex-col gap-5 wide:sticky wide:top-4">
           {/* The passport cover */}
-          {/* v0.26: a real passport — green leather with a spine on the left, a stitched seam, gold foil, recessed fields */}
+          {/* v0.26: a real passport — green leather with a spine on the left, a stitched seam and recessed fields */}
           <section className="leather relative overflow-hidden rounded-[var(--radius-stage)] p-5 pl-7 text-white">
             <span className="leather-spine" aria-hidden="true" />
             <span className="leather-stitch" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function Passport() {
                 <ProfileAvatar avatar={profile.avatar} outfit={profile.outfit} className="size-[82%] shadow-none" />
               </span>
               <div className="min-w-0 flex-1 [container-type:inline-size]">
-                <img src={img('logo/lion-icon.webp')} alt="" className="mb-1.5 h-8 rounded w-auto" />
+                <img src={img('logo/koren-roots.webp')} alt="" width={480} height={300} className="mb-1.5 h-8 w-auto brightness-0 invert" />
                 <p className="text-title" style={fitWords(name(profile, index), 'min(1.5rem,6.4vw)', 0.7)}>{name(profile, index)}</p>
               </div>
             </div>

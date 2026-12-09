@@ -895,7 +895,7 @@ body {
 
 /* ---- The passport (v0.26) ----------------------------------------------------------------------------------
  * Dark green leather: a soft grain (two offset dot fields, 4 % — felt, not seen), light pooling at the top-left,
- * the cover curving away at the bottom; a darker spine with a crease highlight; a stitched seam; gold-foil logo. */
+ * the cover curving away at the bottom; a darker spine with a crease highlight; a stitched seam. */
 .leather {
   background:
     radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.035) 1px, transparent 1.4px) 0 0 / 5px 5px,
@@ -925,11 +925,6 @@ body {
   outline-offset: 0;
   pointer-events: none;
 }
-/* Gold foil: the white logo pressed in warm gold with a faint top light. */
-.foil {
-  filter: sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.02) drop-shadow(0 1px 0 rgb(0 0 0 / 0.35));
-}
-
 main.welcome-screen {
   position: relative;
   max-width: none;
@@ -939,6 +934,13 @@ main.welcome-screen {
   position: relative;
   flex: 1 0 52svh;
   container: welcome-art / size;
+}
+.welcome-brand {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(5.5rem, 23vw, 9.5rem);
 }
 .welcome-art::before {
   content: '';
@@ -984,6 +986,12 @@ main.welcome-screen {
   .welcome-art {
     position: absolute;
     inset: 0;
+  }
+  .welcome-brand {
+    left: auto;
+    right: max(1rem, env(safe-area-inset-right));
+    transform: none;
+    width: clamp(6rem, 14vw, 9.5rem);
   }
   .welcome-controls {
     width: min(41%, 28rem);

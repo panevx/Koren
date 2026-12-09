@@ -1,22 +1,19 @@
 import { detailImage } from './detailImage'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useT } from '../i18n/useT'
 import { ART } from '../world'
 
-/** Official KOREN lion logo. `lg` = main lockup, `sm` = compact for headers. */
-export function Logo({ size = 'lg', className = '' }: { size?: 'sm' | 'lg'; className?: string }) {
+/** The shared KOREN wordmark for the welcome screen and compact headers. */
+export function Logo({ className = 'h-auto w-36 max-w-full' }: { className?: string }) {
   const t = useT()
-  const [compactFallback, setCompactFallback] = useState(false)
-  return size === 'lg' && !compactFallback ? (
-    <picture>
-      <source media="(max-aspect-ratio: 9/16)" srcSet={img('logo/lion-portrait-9x16.webp')} />
-      <source media="(orientation: portrait)" srcSet={img('logo/lion-portrait-3x4.webp')} />
-      <source media="(min-aspect-ratio: 2/1)" srcSet={img('logo/lion-banner.webp')} />
-      <source media="(min-aspect-ratio: 3/2)" srcSet={img('logo/lion-horizontal-16x9.webp')} />
-      <img src={img('logo/lion-landscape-4x3.webp')} onError={() => setCompactFallback(true)} alt={t('app.name')} className={`mx-auto h-24 w-auto max-w-full rounded-lg object-contain side:h-16 ${className}`} />
-    </picture>
-  ) : (
-    <img src={img('logo/lion-icon.webp')} alt={t('app.name')} width={1330} height={1297} className={`h-10 w-auto select-none ${className}`} />
+  return (
+    <img
+      src={img('logo/koren-roots.webp')}
+      alt={t('app.name')}
+      width={480}
+      height={300}
+      className={`select-none object-contain ${className}`}
+    />
   )
 }
 
