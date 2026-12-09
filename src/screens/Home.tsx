@@ -95,7 +95,7 @@ export function Home() {
             </span>
           </span>
         </Link>
-        <Logo size="sm" className="hidden h-9 min-[350px]:block wide:hidden" />
+        <Logo className="w-auto hidden h-9 min-[350px]:block wide:hidden" />
         <Link to="/parents" className="tap lift mat-paper edge-light relative grid shrink-0 place-items-center rounded-full text-green-dark" aria-label={t('parents.title')}>
           <Icon name="gear" />
         </Link>

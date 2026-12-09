@@ -49,7 +49,7 @@ export function BottomNav({ refined = false }: { refined?: boolean }) {
         />
       )}
       <div className={`${refined ? 'mat-paper edge-light shadow-float' : 'bg-white shadow-float'} pointer-events-auto relative mx-auto max-w-sm rounded-full px-2 py-1.5 short:w-[4.75rem] short:rounded-[2.25rem] short:px-1 short:py-2 wide:flex wide:h-full wide:max-w-none wide:flex-col wide:gap-6 wide:rounded-[var(--radius-stage)] wide:px-3 wide:py-6`}>
-        <Logo size="sm" className="mx-auto hidden h-14 wide:block" />
+        <Logo className="w-auto mx-auto hidden h-14 wide:block" />
         <ul className="relative grid grid-cols-4 short:grid-cols-1 short:gap-1 wide:grid-cols-1 wide:gap-2">
           {/* The sliding highlight under the active tab. One cell = 100% of its own size, so translate by the index. */}
           {active >= 0 && (
