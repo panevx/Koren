@@ -55,7 +55,7 @@ export function Passport() {
                 <ProfileAvatar avatar={profile.avatar} outfit={profile.outfit} className="size-[82%] shadow-none" />
               </span>
               <div className="min-w-0 flex-1 [container-type:inline-size]">
-                <img src={img('logo/koren-roots.webp')} alt="" width={480} height={300} className="mb-1.5 h-9 w-auto rounded-md bg-[#f8f5ed] p-1" />
+                <img src={img('logo/koren-roots.webp')} alt="" width={480} height={300} className="mb-1.5 h-8 w-auto brightness-0 invert" />
                 <p className="text-title" style={fitWords(name(profile, index), 'min(1.5rem,6.4vw)', 0.7)}>{name(profile, index)}</p>
               </div>
             </div>

@@ -940,7 +940,7 @@ main.welcome-screen {
   top: max(0.75rem, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(6.5rem, 27vw, 10.5rem);
+  width: clamp(5.5rem, 23vw, 9.5rem);
 }
 .welcome-art::before {
   content: '';
@@ -991,7 +991,7 @@ main.welcome-screen {
     left: auto;
     right: max(1rem, env(safe-area-inset-right));
     transform: none;
-    width: clamp(7rem, 16vw, 10.5rem);
+    width: clamp(6rem, 14vw, 9.5rem);
   }
   .welcome-controls {
     width: min(41%, 28rem);
