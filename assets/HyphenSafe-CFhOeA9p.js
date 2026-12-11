@@ -1,0 +1,1 @@
+import{j as n,z as p}from"./index-D1vemACe.js";function o({text:s}){return n.jsx("span",{children:p(s).map((e,a)=>typeof e=="string"?e:n.jsx("span",{className:"whitespace-nowrap",children:e.nowrap},a))})}export{o as H};
