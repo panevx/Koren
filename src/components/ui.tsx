@@ -102,7 +102,7 @@ export function TopBar({
     else navigate(fallback, { replace: true })
   }
   return (
-    <header className="flex items-center gap-3 px-4 pt-4 pb-3 short:pt-2 short:pb-2">
+    <header className="safe-top flex items-center gap-3 px-4 pb-3 short:pb-2">
       <button type="button" onClick={onBack ?? goBack} className={roundButton} aria-label={t('nav.back')}>
         <Icon name="back" />
       </button>

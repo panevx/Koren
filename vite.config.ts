@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -86,10 +86,21 @@ function spaRoutes(family: boolean): Plugin {
       }
       // The hub is where returning children land: Koren and Raya (the biggest pictures there) are
       // named in the HTML itself, so the browser fetches them with the very first bytes.
+      // The hub scene is a Vite-bundled asset, so its hashed name is only known after the build:
+      // find it in dist/assets and preload it too. If it is ever split into resized variants
+      // (see the note in src/screens/Home.css), list them here instead of the single file.
       const base = process.env.BASE_PATH ?? '/'
-      const preload = ['raya', 'koren']
+      const heroPreload = ['raya', 'koren']
         .map((h) => `<link rel="preload" as="image" fetchpriority="high" href="${base}img/heroes/${h}-wave.webp" />`)
         .join('\n    ')
+      const assetsDir = resolve(out, 'assets')
+      const adventure = existsSync(assetsDir)
+        ? readdirSync(assetsDir).find((f) => f.startsWith('home-adventure-') && f.endsWith('.webp'))
+        : undefined
+      const adventurePreload = adventure
+        ? `<link rel="preload" as="image" fetchpriority="high" href="${base}assets/${adventure}" />`
+        : ''
+      const preload = [heroPreload, adventurePreload].filter(Boolean).join('\n    ')
       const home = resolve(out, 'home.html')
       writeFileSync(home, readFileSync(home, 'utf8').replace('<title>', `${preload}\n    <title>`))
     },

@@ -95,8 +95,8 @@ export function MapScreen() {
               <img src={img(p.img)} alt="" className={`pop-3d absolute bottom-[10%] left-1/2 size-[112%] max-w-none -translate-x-1/2 object-contain ${state === 'locked' ? 'opacity-55 grayscale' : ''}`} />
             </span>
           ) : (
-            <span className={`relative grid size-7 place-items-center rounded-full ${GLYPH[state]} ${active ? 'outline-[3px] outline-ink' : ''}`}>
-              <PlaceGlyph icon={p.icon} className="size-4" />
+            <span className={`relative grid size-9 place-items-center rounded-full ${GLYPH[state]} ${active ? 'outline-[3px] outline-ink' : ''}`}>
+              <PlaceGlyph icon={p.icon} className="size-5" />
             </span>
           )}
           {/* new (open, never opened): one small coral bead on the dish's rim — quiet, but it stands out from "open" */}
@@ -119,11 +119,11 @@ export function MapScreen() {
     y,
     label: text,
     // w-max: near the edge the browser would narrow the button and the name would be measured too small
-    className: 'min-h-11 min-w-11 w-max',
+    className: 'min-h-[var(--tap)] min-w-[var(--tap)] w-max',
     leader: false, // a name, not an exact spot: no line to a "real place"
     content: (
       <span
-        className={`rounded-full px-2.5 py-1 text-[0.8rem] leading-none font-black whitespace-nowrap shadow-soft transition-transform duration-300 ${active ? 'scale-110 bg-ink text-white' : tone}`}
+        className={`rounded-full px-2.5 py-1 text-[0.8rem] leading-none font-black whitespace-nowrap transition-transform duration-300 [box-shadow:var(--rim-light),var(--elev-1)] ${active ? 'scale-110 bg-ink text-white' : tone}`}
       >
         {text}
       </span>
@@ -161,7 +161,7 @@ export function MapScreen() {
       setSel(p ? { kind: 'province', id: p.id } : null)
     }
     const p = sel?.kind === 'province' ? PROVINCES.find((x) => x.id === sel.id) : undefined
-    if (p) labels = [{ id: p.id, x: p.lx, y: p.ly, text: l(p.name), className: 'rounded-full bg-ink px-2.5 py-1 text-xs font-black text-white shadow-float' }]
+    if (p) labels = [{ id: p.id, x: p.lx, y: p.ly, text: l(p.name), className: 'rounded-full bg-ink px-2.5 py-1 text-xs font-black text-white [box-shadow:var(--rim-light),var(--elev-4)]' }]
   } else if (mode === 'mountains' || mode === 'landscapes') {
     const features = mode === 'mountains' ? MAP_RANGES : PARKS_AND_PLAINS
     markers = features.map((r) => ({
@@ -246,7 +246,7 @@ export function MapScreen() {
                       type="button"
                       aria-pressed={isSel('province', p.id)}
                       onClick={() => setSel({ kind: 'province', id: p.id })}
-                      className={`press min-h-11 rounded-full px-3 text-sm font-bold ${isSel('province', p.id) ? 'bg-ink text-white' : 'well'}`}
+                      className={`press min-h-[var(--tap)] rounded-full px-3 text-sm font-bold ${isSel('province', p.id) ? 'bg-ink text-white' : 'well'}`}
                     >
                       {l(p.name)}
                     </button>

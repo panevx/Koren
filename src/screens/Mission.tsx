@@ -268,7 +268,7 @@ function GameHeader({
   const t = useT()
   const at = phases.indexOf(phase)
   return (
-    <header className="sticky top-0 z-10 px-3 pt-3 pb-2 short:pt-1.5 short:pb-1">
+    <header className="safe-top sticky top-0 z-10 px-3 pb-2 short:pb-1">
       {/* v0.26: the header floats as one frosted-glass bar (small area → the blur is cheap) */}
       <div className="mat-glass edge-light relative flex items-center gap-3 rounded-[1.75rem] py-1.5 pr-3 pl-1.5">
       <button

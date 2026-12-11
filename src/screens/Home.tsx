@@ -79,7 +79,7 @@ export function Home() {
       <h1 className="sr-only">{t('nav.home')}</h1>
 
       {/* Top chrome: who is playing (a paper chip), the logo, the parents' gear. */}
-      <div className="flex items-center justify-between gap-3 px-4 pt-4">
+      <div className="safe-top flex items-center justify-between gap-3 px-4">
         <Link
           to="/who"
           className="tap lift mat-paper edge-light relative flex max-w-[60%] min-w-0 items-center gap-2.5 rounded-full py-1 pr-4 pl-1"
@@ -108,7 +108,20 @@ export function Home() {
       {/* Bottom padding = the floating navigation + a gap + the safe area, so the last tile scrolls fully clear of it. */}
       <div className="flex flex-col px-4 pb-3 short:pb-8 wide:pb-10">
         <section className="home-adventure relative mx-auto mt-group w-full overflow-hidden rounded-[var(--radius-stage-v2)] text-white">
-          <p className="home-adventure-greeting">{t('home.greeting.guard')}</p>
+          {/* The scene as a real <img>: the parser discovers it (and fetchpriority="high")
+             before the CSS background in Home.css would load. Same file, so the browser
+             downloads it once; the CSS background stays as a fallback. */}
+          <img
+            src={new URL('../assets/home-adventure.webp', import.meta.url).href}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+          />
+          {/* Greeting by level (young: "Къде ще пътуваме днес?", guard: "Накъде днес?").
+             In Bulgarian the text stays visually hidden — the greeting is already printed
+             on the artwork (see Home.css) — so this only changes other languages. */}
+          <p className="home-adventure-greeting">{t(`home.greeting.${level}` as TKey)}</p>
           <div className="home-adventure-mission">
             {missions ? (
               missions.length ? (

@@ -152,7 +152,7 @@ export function CharacterMessage({
         initial={{ opacity: 0, scale: 0.85, x: right ? 10 : -10 }}
         animate={{ opacity: 1, scale: 1, x: 0 }}
         transition={{ ...bouncy, delay: 0.08 }}
-        className={`edge-light relative min-w-0 flex-1 rounded-[1.5rem] px-4 py-3 shadow-soft ${tone === 'bg-white' ? 'mat-paper' : tone} ${right ? 'origin-bottom-right rounded-br-md' : 'origin-bottom-left rounded-bl-md'}`}
+        className={`edge-light relative min-w-0 flex-1 rounded-[1.5rem] px-4 py-3 ${tone === 'bg-white' ? 'mat-paper' : tone} ${right ? 'origin-bottom-right rounded-br-md' : 'origin-bottom-left rounded-bl-md'}`}
       >
         {children}
       </m.div>

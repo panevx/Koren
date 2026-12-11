@@ -119,9 +119,10 @@
 /*
  * Age levels. The root font-size scales every rem-based size in the UI,
  * so one attribute on <html> makes the whole app bigger or denser.
- *   small  4–6   biggest targets (64px), gold accent, roundest (32px)
  *   young  7–10  default, green accent (28px)
  *   guard  11–14 denser, coral accent, 24px corners, more text
+ * (v0.27: the 4–6 'small' level is retired — MIN_AGE is 7 and ageToLevel() never
+ *  returns 'small' — so its :root[data-level='small'] overrides are deleted.)
  */
 :root {
   --tap: calc(56px * var(--scale));
@@ -158,14 +159,6 @@
   :root {
     font-size: min(calc(var(--root-fs) * var(--scale)), 1.66vw);
   }
-}
-:root[data-level='small'] {
-  --tap: calc(64px * var(--scale));
-  --radius: 2rem;
-  --accent: var(--color-gold);
-  --accent-ink: var(--color-ink);
-  --accent-soft: var(--color-gold-soft);
-  --root-fs: clamp(17px, 5.3vw, 19px);
 }
 :root[data-level='guard'] {
   --tap: calc(48px * var(--scale));
@@ -206,6 +199,19 @@ body {
 .tap {
   min-height: var(--tap);
   min-width: var(--tap);
+}
+
+/* Top safe-area (notch / Dynamic Island). Screens that do not draw their own top
+   inset (Welcome already does) use this instead of a fixed pt-*: it is at least
+   1rem, and grows with env(safe-area-inset-top) on notched iPhones. In a sideways
+   phone (short:) the top inset is normally 0, so the compact 0.5rem is kept. */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .safe-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
 }
 
 .rounded-level {
