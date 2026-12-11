@@ -1,10 +1,9 @@
 import { detailImage } from './detailImage'
-import type { CSSProperties, ReactNode } from 'react'
 import type { SceneId } from '../content/schema'
 import { useT } from '../i18n/useT'
 import { bouncy, m } from '../motion'
 import { useAge, useProfiles } from '../store/profiles'
-import { PLAYABLE_LEVELS, LEVEL_DEFAULT_AGE, MAX_AGE, MIN_AGE, ageToLevel, type Level } from '../theme/levels'
+import { PLAYABLE_LEVELS, LEVEL_DEFAULT_AGE, ageToLevel, type Level } from '../theme/levels'
 import { MODE_ART } from '../world'
 import { img } from './Brand'
 import { fitWords } from './fit'
@@ -18,60 +17,22 @@ const WORLD: Record<Level, { scene: SceneId; pedestal: string }> = {
   guard: { scene: 'castle', pedestal: 'tint-coral' },
 }
 
-/** `action`: shown beside the exact-age ruler (the computer puts "Next" there, so the whole step fits on one screen). */
-export function AgePicker({ action }: { action?: ReactNode }) {
+/** No exact-age slider here any more: picking a world stores its midpoint age
+    (8 for 7–10, 12 for 11–14) — the missions only differ by level, so the exact
+    year changed nothing on this screen, and the ruler made the page taller than
+    the phone, so the sticky "Next" bar covered it. The exact age stays editable
+    in "За родители" (Parents → profile form). */
+export function AgePicker() {
   const t = useT()
   const age = useAge()
   const setAge = useProfiles((s) => s.setAge)
   const current = ageToLevel(age)
-  const fill = ((age - MIN_AGE) / (MAX_AGE - MIN_AGE)) * 100
-  const ticks = Array.from({ length: MAX_AGE - MIN_AGE + 1 }, (_, i) => MIN_AGE + i)
 
   return (
-    <div className="flex flex-col gap-4 wide:gap-6">
-      <div role="radiogroup" aria-label={t('age.subtitle')} className="grid gap-3 wide:grid-cols-2 wide:gap-5">
-        {PLAYABLE_LEVELS.map((level) => (
-          <ModeWorld key={level} level={level} selected={level === current} onPick={() => setAge(LEVEL_DEFAULT_AGE[level])} />
-        ))}
-      </div>
-
-      {/* The exact age: a ruler under the worlds — the number hops whenever the slider moves. */}
-      <div className="flex items-center gap-5 wide:mx-auto wide:w-full wide:max-w-4xl">
-      <div className="mat-paper edge-light min-w-0 flex-1 rounded-[1.75rem] px-5 pt-3 pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <span className="text-eyebrow text-muted">{t('age.exact')}</span>
-          <m.span
-            key={age}
-            initial={{ scale: 0.8, y: 4 }}
-            animate={{ scale: 1, y: 0 }}
-            transition={bouncy}
-            className="fill-satin tint-green rounded-full px-4 py-1 text-xl font-black whitespace-nowrap text-white"
-          >
-            {t('age.years', { n: age })}
-          </m.span>
-        </div>
-        <input
-          type="range"
-          className="age-range mt-1"
-          min={MIN_AGE}
-          max={MAX_AGE}
-          step={1}
-          value={age}
-          onChange={(e) => setAge(Number(e.target.value))}
-          aria-label={t('age.sliderLabel')}
-          aria-valuetext={t('age.years', { n: age })}
-          style={{ '--fill': `${fill}%` } as CSSProperties}
-        />
-        <div className="flex justify-between px-[12px] text-[length:min(0.75rem,3.1vw)] font-extrabold text-muted" aria-hidden="true">
-          {ticks.map((n) => (
-            <span key={n} className={n === age ? 'scale-125 text-ink' : undefined}>
-              {n}
-            </span>
-          ))}
-        </div>
-      </div>
-      {action}
-      </div>
+    <div role="radiogroup" aria-label={t('age.subtitle')} className="grid gap-3 wide:grid-cols-2 wide:gap-5">
+      {PLAYABLE_LEVELS.map((level) => (
+        <ModeWorld key={level} level={level} selected={level === current} onPick={() => setAge(LEVEL_DEFAULT_AGE[level])} />
+      ))}
     </div>
   )
 }
@@ -140,8 +101,8 @@ function ModeWorld({ level, selected, onPick }: { level: Level; selected: boolea
           {t(`level.${level}.name`)}
         </span>
         {/* Always show the description, and reserve room for 3 lines on phones (2 on wide screens):
-            it used to be hidden on the unselected card, so switching age groups made one card grow,
-            the other shrink, and the slider + "Next" button below jump up and down. */}
+            it used to be hidden on the unselected card, so switching age groups made one card grow
+            and the other shrink. */}
         <span className="text-meta mt-0.5 min-h-[3.75em] text-muted hyphens-manual wide:min-h-[2.5em]" data-fit-label>{t(`level.${level}.about`)}</span>
       </span>
     </button>
