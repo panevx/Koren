@@ -51,7 +51,9 @@ describe('first visit → hub → reload', () => {
     expect(await screen.findByRole('heading', { name: 'How old are you?' })).toBeInTheDocument()
 
     expect(screen.getAllByRole('radio')).toHaveLength(2)
-    expect(screen.getByRole('slider')).toHaveAttribute('min', '7')
+    // No exact-age slider any more (removed from the age screen): the two world
+    // cards are the only choice, and picking one stores its midpoint age.
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /11 – 14 years/ }))
     expect(document.documentElement.dataset.level).toBe('guard')
 
