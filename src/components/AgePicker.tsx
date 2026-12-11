@@ -118,7 +118,7 @@ function ModeWorld({ level, selected, onPick }: { level: Level; selected: boolea
         />
       </span>
 
-      {/* The plaque: what this world is called and — when chosen — what awaits there. */}
+      {/* The plaque: what this world is called and what awaits there. */}
       <span className="mat-paper edge-light relative order-1 m-2 mr-0 flex min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-[1.25rem] px-3.5 py-2.5 [container-type:inline-size] wide:order-2 wide:m-3 wide:mt-0 wide:flex-none">
         <span className="flex items-center justify-between gap-2">
           <span className="text-eyebrow min-w-0 text-muted">{t(`level.${level}.range`)}</span>
@@ -133,11 +133,16 @@ function ModeWorld({ level, selected, onPick }: { level: Level; selected: boolea
             )}
           </span>
         </span>
-        {/* sized by its longest word against the plaque: „пътешественици“ must not break on a 320 px phone */}
-        <span className="text-heading" style={fitWords(t(`level.${level}.name`), 'min(1.25rem, 5.4vw)', 0.7)}>
+        {/* sized by its longest word against the plaque: „пътешественици“ must not break on a 320 px phone.
+            The name is given room for 2 lines on phones (wide screens stretch the grid row, so no room is needed there),
+            so a 1-line name in one language does not make its card shorter than the other. */}
+        <span className="text-heading min-h-[2.3em] wide:min-h-0" style={fitWords(t(`level.${level}.name`), 'min(1.25rem, 5.4vw)', 0.7)}>
           {t(`level.${level}.name`)}
         </span>
-        <span className={`text-meta mt-0.5 text-muted hyphens-manual ${selected ? '' : 'hidden wide:block'}`} data-fit-label>{t(`level.${level}.about`)}</span>
+        {/* Always show the description, and reserve room for 3 lines on phones (2 on wide screens):
+            it used to be hidden on the unselected card, so switching age groups made one card grow,
+            the other shrink, and the slider + "Next" button below jump up and down. */}
+        <span className="text-meta mt-0.5 min-h-[3.75em] text-muted hyphens-manual wide:min-h-[2.5em]" data-fit-label>{t(`level.${level}.about`)}</span>
       </span>
     </button>
   )
