@@ -100,7 +100,7 @@ export function MissionNode({
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: -8 }}
               transition={{ ...bouncy, delay: 0.5 }}
-              className="absolute -top-2 -left-3 rounded-full bg-coral px-2.5 py-0.5 text-xs font-black text-coral-ink shadow-soft"
+              className="absolute -top-2 -left-3 rounded-full bg-coral px-2.5 py-0.5 text-xs font-black text-coral-ink [box-shadow:var(--rim-tint),var(--elev-2)]"
               aria-hidden="true"
             >
               {t('unlock.new')}

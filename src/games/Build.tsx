@@ -108,7 +108,7 @@ export function Build({ game, onDone }: { game: BuildGame; onDone: () => void })
                     }}
                     aria-pressed={active}
                     className={`tap press flex flex-col items-center rounded-[1.5rem] px-2 pt-1 pb-1.5 font-extrabold select-none ${
-                      active ? 'bg-gold text-ink shadow-float' : 'bg-white shadow-soft'
+                      active ? 'bg-gold text-ink [box-shadow:var(--rim-tint),var(--elev-4)]' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
                     } ${bump?.piece === i ? 'anim-wiggle' : ''}`}
                   >
                     <img src={img(p.img)} alt="" draggable={false} className="pop-3d size-[min(4rem,16vw)] object-contain" />

@@ -114,7 +114,7 @@ function QuizQuestion({
                 withImages ? 'flex-col justify-center text-center [container-type:inline-size]' : ''
               } ${
                 isRight
-                  ? 'anim-right bg-green-soft text-green-dark shadow-soft ring-[3px] ring-green'
+                  ? 'anim-right bg-green-soft text-green-dark [box-shadow:var(--rim-light),var(--elev-2)] ring-[3px] ring-green'
                   : isWrong
                     ? 'anim-nudge bg-sand/70 text-muted'
                     : solved

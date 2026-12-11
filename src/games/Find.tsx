@@ -69,7 +69,7 @@ export function Find({ game, onDone }: { game: FindGame; onDone: () => void }) {
     <div className="flex flex-1 flex-col gap-3 side:grid side:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] side:content-start side:gap-x-4 side:[&>*]:col-start-1">
       <Prompt>{l(game.prompt)}</Prompt>
 
-      <div role="group" aria-label={t('find.scene')} className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-soft side:col-start-2! side:row-span-4 side:row-start-1 side:w-[min(100%,calc((100dvh-6.5rem)*4/3))]">
+      <div role="group" aria-label={t('find.scene')} className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[2rem] [box-shadow:var(--rim-light),var(--elev-2)] side:col-start-2! side:row-span-4 side:row-start-1 side:w-[min(100%,calc((100dvh-6.5rem)*4/3))]">
         {game.backdrop ? (
           // v0.22: a painted picture to search in (hidden objects); the drawn scene stays behind it as the sky
           <>

@@ -66,7 +66,7 @@ export function MapFind({
       className: "size-12",
       content: (
         <span
-          className={`grid size-9 place-items-center rounded-full shadow-float ring-[3px] ring-white transition-transform ${isRight ? "scale-125" : ""} ${tone}`}
+          className={`grid size-9 place-items-center rounded-full [box-shadow:var(--rim-tint),var(--elev-4)] ring-[3px] ring-white transition-transform ${isRight ? "scale-125" : ""} ${tone}`}
         >
           {isRight ? (
             <Icon name="check" width="1.1em" height="1.1em" />

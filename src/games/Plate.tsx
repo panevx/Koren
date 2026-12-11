@@ -93,7 +93,7 @@ export function Plate({ game, onDone }: { game: PlateGame; onDone: () => void })
         </m.div>
       )}
       <div className="mx-auto w-full max-w-[min(100%,calc((100dvh-20rem)*1.52))] side:col-start-2! side:row-span-4 side:row-start-1 side:max-w-[min(100%,calc((100dvh-6rem)*1.52))]">
-        <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="group" aria-label={t('regions.map')} className="block w-full overflow-hidden rounded-[2rem] bg-[#A9DDF8] shadow-soft select-none" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
+        <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="group" aria-label={t('regions.map')} className="block w-full overflow-hidden rounded-[2rem] bg-[#A9DDF8] [box-shadow:var(--rim-light),var(--elev-2)] select-none" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
           <image href={img(RELIEF)} x={0} y={0} width={1000} height={690} preserveAspectRatio="none" opacity={0.8} />
           {PROVINCES.map((p) => {
             const got = found.has(p.id)

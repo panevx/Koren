@@ -58,7 +58,7 @@ export function Sort({ game, onDone }: { game: SortGame; onDone: () => void }) {
               data-drop={`bin-${b}`}
               onClick={() => (selected === null ? setSay({ good: false, text: t('sort.pickFirst') }) : drop(selected, b))}
               aria-label={t('sort.putIn', { box: l(bin) })}
-              className={`edge-light relative press rounded-level flex min-h-36 flex-col items-center gap-1 mat-paper p-2 text-center transition-shadow data-[over=true]:shadow-float data-[over=true]:ring-4 data-[over=true]:ring-gold ${
+              className={`edge-light relative press rounded-level flex min-h-36 flex-col items-center gap-1 mat-paper p-2 text-center transition-shadow data-[over=true]:[box-shadow:var(--rim-light),var(--elev-4)] data-[over=true]:ring-4 data-[over=true]:ring-gold ${
                 selected !== null ? 'ring-[3px] ring-sky' : ''
               }`}
             >
@@ -99,7 +99,7 @@ export function Sort({ game, onDone }: { game: SortGame; onDone: () => void }) {
                     }}
                     aria-pressed={active}
                     className={`tap press flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 font-extrabold select-none ${
-                      active ? 'bg-gold text-ink shadow-float' : 'bg-white shadow-soft'
+                      active ? 'bg-gold text-ink [box-shadow:var(--rim-tint),var(--elev-4)]' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
                     } ${bump?.item === i ? 'anim-wiggle' : ''}`}
                     key={bump?.item === i ? bump.n : undefined}
                   >

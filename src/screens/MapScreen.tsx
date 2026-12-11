@@ -343,7 +343,7 @@ function InfoPanel({ sel, onClose, missionsAt }: { sel: NonNullable<Selection>; 
   const l = useLocalized()
   let title = ''
   let art: string | undefined
-  let tone = 'bg-stage-sky'
+  let tone = 'mat mat-satin tint-sky'
   let body: ReactNode = null
   let here: Mission[] = []
 
@@ -356,7 +356,7 @@ function InfoPanel({ sel, onClose, missionsAt }: { sel: NonNullable<Selection>; 
   } else if (sel.kind === 'province') {
     const p = PROVINCES.find((x) => x.id === sel.id)!
     title = l(p.name)
-    tone = 'bg-stage-gold'
+    tone = 'mat mat-satin tint-gold'
     const inside = PLACES.filter((x) => provinceAt(x.x, x.y)?.id === p.id)
     here = inside.flatMap((x) => missionsAt(x.id))
     body = (
@@ -406,7 +406,7 @@ function InfoPanel({ sel, onClose, missionsAt }: { sel: NonNullable<Selection>; 
   } else {
     const n = NEIGHBOURS.find((x) => x.id === sel.id)!
     title = l(n.name)
-    tone = 'bg-stage-coral'
+    tone = 'mat mat-satin tint-coral'
     body = (
       <>
         <p className="text-label text-muted">{t('map.neighbour.kind')}</p>
@@ -431,7 +431,7 @@ function InfoPanel({ sel, onClose, missionsAt }: { sel: NonNullable<Selection>; 
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={bouncy}
       aria-live="polite"
-      className="relative overflow-hidden rounded-[var(--radius-stage)] bg-white shadow-stage"
+      className="relative overflow-hidden rounded-[var(--radius-stage)] bg-white [box-shadow:var(--rim-light),var(--elev-5)]"
     >
       <div className={`${tone} relative flex min-h-20 items-end gap-3 px-4 pt-4 pb-3 [container-type:inline-size]`}>
         {art && (

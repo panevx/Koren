@@ -77,7 +77,7 @@ export function Assemble({ game, onDone }: { game: AssembleGame; onDone: () => v
       <div
         role="group"
         aria-label={t('assemble.scene')}
-        className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-soft side:col-start-2! side:row-span-4 side:row-start-1 side:w-[min(100%,calc((100dvh-6.5rem)*4/3))]"
+        className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[2rem] [box-shadow:var(--rim-light),var(--elev-2)] side:col-start-2! side:row-span-4 side:row-start-1 side:w-[min(100%,calc((100dvh-6.5rem)*4/3))]"
       >
         <SceneBackdrop scene={game.scene} className="absolute inset-0 size-full" />
         {game.parts.map((part, slot) => {
@@ -132,7 +132,7 @@ export function Assemble({ game, onDone }: { game: AssembleGame; onDone: () => v
                   }}
                   aria-pressed={active}
                   className={`tap press flex w-[min(6rem,26vw)] flex-col items-center rounded-[1.5rem] px-1.5 pt-1 pb-1.5 font-extrabold select-none [container-type:inline-size] ${
-                    active ? 'bg-gold text-ink shadow-float' : 'bg-white shadow-soft'
+                    active ? 'bg-gold text-ink [box-shadow:var(--rim-tint),var(--elev-4)]' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
                   } ${bump?.k === k ? 'anim-wiggle' : ''}`}
                 >
                   <img src={img(p.img)} alt="" draggable={false} className="pop-3d size-[min(3.75rem,15vw)] object-contain" />

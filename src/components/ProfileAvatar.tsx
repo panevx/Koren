@@ -45,7 +45,7 @@ export function AvatarPicker({ value, onChange }: { value: AvatarId; onChange: (
           aria-label={t(`avatar.${a}` as TKey)}
           onClick={() => onChange(a)}
           className={`tap press grid aspect-square place-items-center rounded-full ${
-            visibleAvatar(value) === a ? 'scale-105 bg-green-soft shadow-soft ring-4 ring-green' : 'bg-white shadow-soft'
+            visibleAvatar(value) === a ? 'scale-105 bg-green-soft [box-shadow:var(--rim-light),var(--elev-2)] ring-4 ring-green' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
           }`}
         >
           <img src={img(avatarImg(a))} alt="" className="pop-3d size-[72%] object-contain" />

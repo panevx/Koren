@@ -48,7 +48,7 @@ export function BottomNav({ refined = false }: { refined?: boolean }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[calc(100%+1.75rem)] bg-[linear-gradient(to_top,var(--color-cream)_0%,rgb(248_245_237/0.92)_45%,rgb(248_245_237/0)_100%)] short:hidden wide:hidden"
         />
       )}
-      <div className={`${refined ? 'mat-paper edge-light shadow-float' : 'bg-white shadow-float'} pointer-events-auto relative mx-auto max-w-sm rounded-full px-2 py-1.5 short:w-[4.75rem] short:rounded-[2.25rem] short:px-1 short:py-2 wide:flex wide:h-full wide:max-w-none wide:flex-col wide:gap-6 wide:rounded-[var(--radius-stage)] wide:px-3 wide:py-6`}>
+      <div className={`${refined ? 'mat-paper edge-light [box-shadow:var(--rim-light),var(--elev-4)]' : 'bg-white [box-shadow:var(--rim-light),var(--elev-4)]'} pointer-events-auto relative mx-auto max-w-sm rounded-full px-2 py-1.5 short:w-[4.75rem] short:rounded-[2.25rem] short:px-1 short:py-2 wide:flex wide:h-full wide:max-w-none wide:flex-col wide:gap-6 wide:rounded-[var(--radius-stage)] wide:px-3 wide:py-6`}>
         <Logo className="w-auto mx-auto hidden h-14 wide:block" />
         <ul className="relative grid grid-cols-4 short:grid-cols-1 short:gap-1 wide:grid-cols-1 wide:gap-2">
           {/* The sliding highlight under the active tab. One cell = 100% of its own size, so translate by the index. */}

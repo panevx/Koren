@@ -180,7 +180,7 @@ export function Adventure() {
             <button
               type="button"
               onClick={() => setOpen(next)}
-              className="press bg-stage-green flex items-center gap-3 rounded-[var(--radius-card)] p-3 text-left text-white shadow-stage"
+              className="press mat mat-satin tint-green flex items-center gap-3 rounded-[var(--radius-card)] p-3 text-left text-white"
             >
               <img src={img(stopArt(next, true).src)} alt="" className="pop-3d size-16 shrink-0 object-contain" />
               <span className="min-w-0 flex-1">
@@ -227,7 +227,7 @@ function ChapterSign({ title, done, total }: { title: string; done: number; tota
           </span>
         </span>
       </span>
-      <span className={`absolute right-[3%] bottom-[12%] flex items-center gap-1 rounded-full py-0.5 pr-2.5 pl-0.5 text-xs font-black text-ink shadow-soft ${complete ? 'bg-gold' : 'bg-white'}`}>
+      <span className={`absolute right-[3%] bottom-[12%] flex items-center gap-1 rounded-full py-0.5 pr-2.5 pl-0.5 text-xs font-black text-ink [box-shadow:var(--rim-light),var(--elev-2)] ${complete ? 'bg-gold' : 'bg-white'}`}>
         <m.img
           src={img(complete ? ART.chestOpen : ART.chestClosed)}
           alt=""

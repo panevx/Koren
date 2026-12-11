@@ -76,7 +76,7 @@ export function Order({ game, onDone }: { game: OrderGame; onDone: () => void })
                 disabled={locked[i]}
                 aria-label={`${i + 1}. ${l(game.items[item]!)}`}
                 className={`tap press flex min-w-0 flex-1 items-center gap-2 rounded-[1.5rem] px-4 py-2 text-left leading-snug font-extrabold ${
-                  locked[i] ? 'bg-green-soft text-green-dark' : 'bg-white shadow-soft'
+                  locked[i] ? 'bg-green-soft text-green-dark' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
                 }`}
               >
                 {game.items[item]!.img && <img src={img(game.items[item]!.img!)} alt="" className="size-10 object-contain" />}
