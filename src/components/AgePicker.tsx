@@ -6,7 +6,6 @@ import { useAge, useProfiles } from '../store/profiles'
 import { PLAYABLE_LEVELS, LEVEL_DEFAULT_AGE, ageToLevel, type Level } from '../theme/levels'
 import { MODE_ART } from '../world'
 import { img } from './Brand'
-import { fitWords } from './fit'
 import { Icon } from './Icon'
 import { SceneBackdrop } from './Scene'
 import { LevelIcon } from './SectionIcon'
@@ -49,7 +48,7 @@ function ModeWorld({ level, selected, onPick }: { level: Level; selected: boolea
       onClick={() => {
         if (!selected) onPick()
       }}
-      className={`lift group relative isolate flex min-h-[min(7.25rem,31vw)] overflow-hidden rounded-[1.75rem] text-left transition-[transform,box-shadow] wide:min-h-0 wide:flex-col ${
+      className={`lift group relative isolate flex h-[10.25rem] overflow-hidden rounded-[1.75rem] text-left transition-[transform,box-shadow] wide:h-auto wide:min-h-0 wide:flex-col ${
         selected ? 'outline-[3px] outline-offset-[3px] outline-green-dark [box-shadow:var(--elev-4)]' : '[box-shadow:var(--elev-2)]'
       }`}
     >
@@ -94,16 +93,22 @@ function ModeWorld({ level, selected, onPick }: { level: Level; selected: boolea
             )}
           </span>
         </span>
-        {/* sized by its longest word against the plaque: „пътешественици“ must not break on a 320 px phone.
-            The name is given room for 2 lines on phones (wide screens stretch the grid row, so no room is needed there),
-            so a 1-line name in one language does not make its card shorter than the other. */}
-        <span className="text-heading min-h-[2.3em] wide:min-h-0" style={fitWords(t(`level.${level}.name`), 'min(1.25rem, 5.4vw)', 0.7)}>
+        {/* STRICTLY equal cards (PR #4's em min-heights were not enough): the
+            title used to be sized per card by fitWords — "пътешественици" (14
+            letters) got a smaller font than "историята" (9), so 2.3em meant
+            different px per card — and the description's 3.75em only reserved
+            3 lines if the line-height was exactly 1.25. Now both are fixed
+            heights in rem (same px for both cards, in both languages, at any
+            system font, because rem scales with the root): title h-[2.9rem]
+            = 2 lines of text-heading, description h-[3.1rem] = 3 lines of
+            text-meta, clamped to 3 lines with overflow hidden. The button
+            itself is a fixed h-[10.25rem] on phones (wide screens keep
+            h-auto — the grid row stretches both cards there), so the two
+            cards are pixel-equal even if one text wraps to fewer lines. */}
+        <span className="text-heading h-[2.9rem] overflow-hidden leading-[1.15]">
           {t(`level.${level}.name`)}
         </span>
-        {/* Always show the description, and reserve room for 3 lines on phones (2 on wide screens):
-            it used to be hidden on the unselected card, so switching age groups made one card grow
-            and the other shrink. */}
-        <span className="text-meta mt-0.5 min-h-[3.75em] text-muted hyphens-manual wide:min-h-[2.5em]" data-fit-label>{t(`level.${level}.about`)}</span>
+        <span className="text-meta mt-0.5 h-[3.1rem] overflow-hidden text-muted hyphens-manual line-clamp-3" data-fit-label>{t(`level.${level}.about`)}</span>
       </span>
     </button>
   )
