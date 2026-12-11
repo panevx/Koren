@@ -40,7 +40,7 @@
 }
 
 /*
- * KOREN design tokens — "Playful 3D". The only place colours and shadows are defined.
+ * KOREN design tokens — "Spatial" (v0.26). The only place colours and shadows are defined.
  * Main: green #138B50, white, coral #FF655C. Extra: gold #FFD35A, sky #72C8F5, background #F8F5ED.
  *
  * Contrast rules (WCAG 4.5:1, or 3:1 for bold text ≥ 18.7 px):
@@ -87,13 +87,6 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Soft, layered shadows: a contact shadow, a mid shadow and a wide ambient one. */
-  /* v0.26: every shadow is warm (never black), lit from the top-left, and carries a white top rim + a 1 px hairline
-     that separates white from cream. soft = depth 2, float = depth 4, stage = depth 5 (see the spatial system below). */
-  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 0 0 1px rgb(52 44 24 / 0.05), 0 1px 2px rgb(52 44 24 / 0.08), 0 4px 10px -4px rgb(52 44 24 / 0.1), 0 14px 28px -16px rgb(52 44 24 / 0.2);
-  --shadow-float: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(52 44 24 / 0.06), 0 1px 3px rgb(52 44 24 / 0.08), 0 14px 30px -10px rgb(52 44 24 / 0.22), 0 40px 64px -28px rgb(52 44 24 / 0.3);
-  /* A raised stage (dialogs, the reward): a long soft shadow that lifts it off the page. */
-  --shadow-stage: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 1px rgb(52 44 24 / 0.05), 0 2px 6px rgb(52 44 24 / 0.12), 0 24px 48px -16px rgb(52 44 24 / 0.32), 0 64px 100px -40px rgb(16 48 31 / 0.36);
 }
 
 /* Type scale (v0.13). Sizes follow the screen width on narrow phones, so no word ever breaks. */
@@ -219,22 +212,6 @@ body {
 }
 
 /*
- * 3D "puck": a highlight on the top edge, a solid darker side below, and a soft drop shadow.
- * Set the side colour with --edge (e.g. class="[--edge:var(--color-coral-deep)]").
- */
-.puck {
-  /* v0.26 satin: the fill curves (a light top, a slightly darker base) over whatever bg-* colour the button has,
-     a bright top edge, a THIN side (2.5 px, was 5 px) and a contact + ambient shadow. */
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 48%, rgb(0 0 0 / 0.05));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    inset 0 -1.5px 0 rgb(0 0 0 / 0.07),
-    0 2.5px 0 var(--edge, var(--color-sand)),
-    0 3.5px 1.5px rgb(52 44 24 / 0.2),
-    0 12px 20px -12px rgb(52 44 24 / 0.45);
-}
-
-/*
  * Springy press: quick squash on touch, overshooting release (the bezier goes past 1).
  * Only transform is animated, so it stays on the compositor (60 fps).
  */
@@ -247,13 +224,6 @@ body {
   /* squash: a little wider and lower, like a ball pressed onto the table; the release curve (1.25) stretches it back */
   transform: translateY(2px) scale(1.015, 0.95);
   transition-duration: 0.1s;
-}
-.puck.press:active:not(:disabled) {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 1px 3px rgb(0 0 0 / 0.1),
-    0 0.5px 0 var(--edge, var(--color-sand)),
-    0 3px 6px -4px rgb(52 44 24 / 0.4);
 }
 @media (hover: hover) {
   .press:hover:not(:disabled) {
@@ -408,37 +378,10 @@ body {
 
 /*
  * Ambient animations above run a few times and then rest (no endless motion that pulls a child's attention).
- * Surfaces of the "Playful 3D" system:
  */
-/* Tinted stage backgrounds with soft light from the top-left (like the 3D figures). */
-.bg-stage-green {
-  background:
-    radial-gradient(50% 42% at 6% 0%, rgb(255 255 255 / 0.12), transparent 72%),
-    radial-gradient(120% 90% at 15% 0%, #1a9a58 0%, var(--color-green) 45%, var(--color-green-dark) 100%);
-}
-.bg-stage-sky {
-  background:
-    radial-gradient(50% 42% at 6% 0%, rgb(255 255 255 / 0.3), transparent 72%),
-    radial-gradient(120% 100% at 20% 0%, #c9ecff 0%, var(--color-sky) 60%, #4fb3e8 100%);
-}
-.bg-stage-gold {
-  background:
-    radial-gradient(50% 42% at 6% 0%, rgb(255 255 255 / 0.3), transparent 72%),
-    radial-gradient(120% 100% at 20% 0%, #fff0b8 0%, var(--color-gold) 60%, #f7c23c 100%);
-}
-.bg-stage-coral {
-  background:
-    radial-gradient(50% 42% at 6% 0%, rgb(255 255 255 / 0.3), transparent 72%),
-    radial-gradient(120% 100% at 20% 0%, #ffa59d 0%, var(--color-coral) 60%, #f2554c 100%);
-}
-.bg-stage-night {
-  background:
-    radial-gradient(50% 42% at 6% 0%, rgb(255 255 255 / 0.12), transparent 72%),
-    radial-gradient(120% 90% at 50% 0%, #1f6a43 0%, var(--color-green-deep) 55%, var(--color-night) 100%);
-}
 /* A thing being dragged in a game is lifted off the page. */
 [data-dragging='true'] {
-  box-shadow: var(--shadow-stage) !important;
+  box-shadow: var(--rim-light), var(--elev-5) !important;
 }
 
 /* The sliding highlight of the navigation: one cell wide, moved by its index (--i). Gaps: short 0.25rem, wide 0.5rem. */
@@ -489,7 +432,7 @@ body {
  *   2. a RIM (inset light)        — bright top edge where the light hits, a faint dark lip at the bottom
  *   3. an ELEVATION (drop shadow) — a tight contact shadow + a wide ambient one, both warm, both below-right
  * Reflections are ::before layers BEHIND the content (isolation + z-index:-1) — they never sit on top of text.
- * The old tokens (shadow-soft, puck, bg-stage-*) stay for the screens that are not redesigned yet.
+ * The old Playful 3D tokens (shadow-soft, puck, bg-stage-*) are deleted — every screen is on Spatial now.
  * ======================================================================================================== */
 @theme {
   /* Semantic spacing (4 px grid): `gap-section`, `p-card`, `mt-group` … */
