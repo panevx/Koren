@@ -132,7 +132,7 @@ export function Paint({ game, onDone }: { game: PaintGame; onDone: () => void })
       </defs>
     )
 
-  const frame = game.look === 'stitch' ? 'rounded-[1.5rem] p-3 shadow-soft' : ''
+  const frame = game.look === 'stitch' ? 'rounded-[1.5rem] p-3 [box-shadow:var(--rim-light),var(--elev-2)]' : ''
   return (
     <div className="flex flex-1 flex-col gap-3 side:grid side:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] side:content-start side:gap-x-4 side:[&>*]:col-start-1">
       <Prompt>{l(game.prompt)}</Prompt>

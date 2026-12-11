@@ -63,7 +63,7 @@ export function Puzzle({ game, onDone }: { game: PuzzleGame; onDone: () => void 
         <div className="min-w-0 flex-1">
           <Prompt>{l(game.prompt)}</Prompt>
         </div>
-        <img src={src} alt="" className="size-[min(5rem,17vw)] shrink-0 -rotate-3 rounded-[1.25rem] object-cover shadow-float ring-4 ring-white" aria-hidden="true" />
+        <img src={src} alt="" className="size-[min(5rem,17vw)] shrink-0 -rotate-3 rounded-[1.25rem] object-cover [box-shadow:var(--rim-light),var(--elev-4)] ring-4 ring-white" aria-hidden="true" />
       </div>
 
       <div
@@ -88,7 +88,7 @@ export function Puzzle({ game, onDone }: { game: PuzzleGame; onDone: () => void 
               aria-pressed={active}
               aria-label={t('puzzle.piece', { n: pos + 1 })}
               className={`press relative min-h-16 overflow-hidden rounded-2xl ${
-                active ? 'z-10 scale-95 shadow-float ring-4 ring-coral' : done ? '' : 'shadow-soft'
+                active ? 'z-10 scale-95 [box-shadow:var(--rim-tint),var(--elev-4)] ring-4 ring-coral' : done ? '' : '[box-shadow:var(--rim-light),var(--elev-2)]'
               }`}
             >
               <img src={src} {...detailImage(game.img, 'min(100vw, 368px)')} alt="" draggable={false}

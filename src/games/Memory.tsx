@@ -89,7 +89,7 @@ export function Memory({ game, onDone }: { game: MemoryGame; onDone: () => void 
                 </span>
                 {/* face */}
                 <span
-                  className={`rounded-level absolute inset-[4%] flex [container-type:inline-size] [transform:rotateY(180deg)] flex-col items-center justify-center gap-1 p-1.5 text-center shadow-soft [backface-visibility:hidden] ${
+                  className={`rounded-level absolute inset-[4%] flex [container-type:inline-size] [transform:rotateY(180deg)] flex-col items-center justify-center gap-1 p-1.5 text-center [box-shadow:var(--rim-light),var(--elev-2)] [backface-visibility:hidden] ${
                     done ? 'bg-green-soft ring-[3px] ring-green' : 'bg-white'
                   }`}
                 >

@@ -53,12 +53,12 @@ export function Guess({ game, onDone }: { game: GuessGame; onDone: () => void })
       disabled: isOut,
       className: right ? 'size-16' : 'size-12',
       content: right ? (
-        <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={bouncy} className="grid size-16 place-items-center rounded-full bg-gold shadow-float ring-[3px] ring-white">
+        <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={bouncy} className="grid size-16 place-items-center rounded-full bg-gold [box-shadow:var(--rim-tint),var(--elev-4)] ring-[3px] ring-white">
           {p.img ? <img src={img(p.img)} alt="" className="size-14 object-contain" /> : <PlaceGlyph icon={p.icon} className="size-8" />}
         </m.span>
       ) : (
         <span
-          className={`grid size-9 place-items-center rounded-full font-black shadow-float ring-[3px] ring-white ${
+          className={`grid size-9 place-items-center rounded-full font-black [box-shadow:var(--rim-tint),var(--elev-4)] ring-[3px] ring-white ${
             isOut ? 'bg-sand text-muted opacity-60' : 'bg-coral text-coral-ink'
           }`}
         >
@@ -93,7 +93,7 @@ export function Guess({ game, onDone }: { game: GuessGame; onDone: () => void })
         ))}
       </ul>
       {!solved && shown < game.clues.length && (
-        <button type="button" onClick={more} className="tap press flex items-center justify-center gap-2 self-center rounded-full bg-gold-soft px-5 font-extrabold shadow-soft">
+        <button type="button" onClick={more} className="tap press flex items-center justify-center gap-2 self-center rounded-full bg-gold-soft px-5 font-extrabold [box-shadow:var(--rim-light),var(--elev-2)]">
           <img src={img(ART.lantern)} alt="" className="size-8" />
           {t('guess.more')}
         </button>

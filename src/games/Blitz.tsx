@@ -66,7 +66,7 @@ export function Blitz({ game, onDone }: { game: BlitzGame; onDone: () => void })
             setLeft(game.seconds)
             setSay(undefined)
           }}
-          className={`tap press flex items-center gap-2 rounded-full py-1 pr-4 pl-1 text-sm font-extrabold shadow-soft ${clock ? 'bg-coral text-coral-ink' : 'bg-white text-ink'}`}
+          className={`tap press flex items-center gap-2 rounded-full py-1 pr-4 pl-1 text-sm font-extrabold [box-shadow:var(--rim-light),var(--elev-2)] ${clock ? 'bg-coral text-coral-ink' : 'bg-white text-ink'}`}
         >
           <img src={img(ART.timer)} alt="" className="size-9" />
           {clock ? t('blitz.clockOn') : t('blitz.clockOff')}
@@ -76,7 +76,7 @@ export function Blitz({ game, onDone }: { game: BlitzGame; onDone: () => void })
       {!done && (
         <m.div key={at} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} className="edge-light relative rounded-[1.75rem] mat-paper p-5">
           {clock && left > 0 && (
-            <div className="absolute -top-2 -right-2 grid size-12 place-items-center rounded-full bg-coral text-lg font-black text-coral-ink shadow-float" aria-live="off">
+            <div className="absolute -top-2 -right-2 grid size-12 place-items-center rounded-full bg-coral text-lg font-black text-coral-ink [box-shadow:var(--rim-tint),var(--elev-4)]" aria-live="off">
               {left}
             </div>
           )}

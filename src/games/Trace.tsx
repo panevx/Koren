@@ -274,7 +274,7 @@ export function Trace({
           viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
           role="img"
           aria-label={t("trace.map", { river: l(river.name) })}
-          className="block w-full touch-none overflow-hidden rounded-[2rem] bg-[#A9DDF8] shadow-soft select-none"
+          className="block w-full touch-none overflow-hidden rounded-[2rem] bg-[#A9DDF8] [box-shadow:var(--rim-light),var(--elev-2)] select-none"
           style={{ aspectRatio: `${box.w} / ${box.h}` }}
           onPointerDown={onDown}
           onPointerMove={onMove}

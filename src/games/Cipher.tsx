@@ -63,7 +63,7 @@ export function Cipher({ game, onDone }: { game: CipherGame; onDone: () => void 
       <div
         role="group"
         aria-label={t('cipher.message')}
-        className="flex flex-wrap justify-center gap-x-3 gap-y-2 rounded-[1.75rem] bg-[#F4EAD5] px-3 py-3 shadow-soft [container-type:inline-size] side:col-start-2! side:row-start-1"
+        className="flex flex-wrap justify-center gap-x-3 gap-y-2 rounded-[1.75rem] bg-[#F4EAD5] px-3 py-3 [box-shadow:var(--rim-light),var(--elev-2)] [container-type:inline-size] side:col-start-2! side:row-start-1"
         // The longest word must fit on one row: its cells share the panel's width (on a 320 px phone 9 letters did not).
         style={{ '--cell': `min(2.25rem, 9vw, calc((100cqw - ${longest - 1} * 0.25rem) / ${longest}))` } as CSSProperties}
       >
@@ -103,7 +103,7 @@ export function Cipher({ game, onDone }: { game: CipherGame; onDone: () => void 
         {key.map((c) => (
           <li
             key={c}
-            className={`flex items-center justify-center gap-1 rounded-full px-2 py-1 text-base font-black transition ${glow === c ? 'anim-glow bg-gold text-ink' : 'bg-white text-ink shadow-soft'}`}
+            className={`flex items-center justify-center gap-1 rounded-full px-2 py-1 text-base font-black transition ${glow === c ? 'anim-glow bg-gold text-ink' : 'bg-white text-ink [box-shadow:var(--rim-light),var(--elev-2)]'}`}
           >
             <span style={{ fontFamily: "'Noto Sans Glagolitic', serif" }} className="text-xl leading-none text-[#7A3B12]" aria-hidden="true">
               {GLAGOLITIC[c]}

@@ -93,7 +93,7 @@ export function Riddle({ game, onDone }: { game: RiddleGame; onDone: () => void 
                 onClick={() => pick(i)}
                 disabled={no || (solved && !right)}
                 className={`press flex h-full w-full flex-col items-center gap-1 rounded-[1.5rem] p-2 font-extrabold [container-type:inline-size] ${
-                  right ? 'bg-green-soft text-green-dark ring-[3px] ring-green' : no ? 'bg-sand/50 text-muted opacity-60' : 'bg-white shadow-soft'
+                  right ? 'bg-green-soft text-green-dark ring-[3px] ring-green' : no ? 'bg-sand/50 text-muted opacity-60' : 'bg-white [box-shadow:var(--rim-light),var(--elev-2)]'
                 }`}
               >
                 {o.img && <img src={img(o.img)} alt="" className={`pop-3d size-[min(5.5rem,24vw)] object-contain ${no ? 'grayscale' : ''}`} />}

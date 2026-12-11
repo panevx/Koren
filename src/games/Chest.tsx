@@ -105,7 +105,7 @@ export function Chest({ game, onDone }: { game: ChestGame; onDone: () => void })
           initial={{ opacity: 0, y: 20, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={bouncy}
-          className="rounded-level flex items-center gap-3 bg-gold-soft p-4 shadow-soft"
+          className="rounded-level flex items-center gap-3 bg-gold-soft p-4 [box-shadow:var(--rim-light),var(--elev-2)]"
           role="status"
         >
           <img src={img(ART.scroll)} alt="" className="pop-3d size-[min(4.5rem,18vw)] shrink-0 object-contain" />

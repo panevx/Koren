@@ -142,7 +142,7 @@ export function Regions({
             role="group"
             aria-label={t("regions.map")}
             data-drop="map"
-            className="block w-full overflow-hidden rounded-[2rem] bg-[#A9DDF8] shadow-soft select-none"
+            className="block w-full overflow-hidden rounded-[2rem] bg-[#A9DDF8] [box-shadow:var(--rim-light),var(--elev-2)] select-none"
             style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}
           >
             <image
@@ -241,8 +241,8 @@ export function Regions({
                     aria-pressed={active}
                     className={`tap press flex w-[min(6.5rem,28vw)] flex-col short:w-[5.5rem] items-center gap-0.5 rounded-[1.5rem] px-1.5 pt-1.5 pb-1.5 font-extrabold select-none [container-type:inline-size] ${
                       active
-                        ? "bg-gold text-ink shadow-float"
-                        : "bg-white shadow-soft"
+                        ? "bg-gold text-ink [box-shadow:var(--rim-tint),var(--elev-4)]"
+                        : "bg-white [box-shadow:var(--rim-light),var(--elev-2)]"
                     } ${bump?.id === id ? "anim-wiggle" : ""}`}
                   >
                     <svg
