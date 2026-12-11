@@ -36,7 +36,7 @@ export function RewardModal({ reward, onClose }: { reward: MilestoneId; onClose:
         initial={{ scale: 0.7, y: 40 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-        className="bg-stage-night relative flex w-full max-w-sm flex-col items-center gap-3 overflow-hidden rounded-[var(--radius-stage)] px-6 pt-6 pb-6 text-center text-white shadow-stage"
+        className="leather relative flex w-full max-w-sm flex-col items-center gap-3 overflow-hidden rounded-[var(--radius-stage)] px-6 pt-6 pb-6 text-center text-white"
       >
         <p className="text-label rounded-full bg-gold px-3 py-1 text-ink">{t('reward.new')}</p>
         <h2 id="reward-title" className="text-display">

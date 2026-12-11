@@ -228,7 +228,7 @@ export function Combo() {
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={bouncy}
-          className="fill-satin tint-gold edge-light relative flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 font-black text-ink shadow-float"
+          className="fill-satin tint-gold edge-light relative flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 font-black text-ink [box-shadow:var(--rim-tint),var(--elev-4)]"
         >
           <Avatar hero="koren" mood="joy" className="size-9" />
           {t('combo', { n: shown })}
@@ -661,7 +661,7 @@ function Unlocked({ missions, rewards }: { missions: MissionData[]; rewards: Mil
     >
       {rewards.map((r) => (
         <m.li key={r} variants={{ hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1 } }} transition={bouncy}>
-          <div className="rounded-level flex items-center gap-3 bg-gold-soft p-3 text-left shadow-soft">
+          <div className="rounded-level flex items-center gap-3 bg-gold-soft p-3 text-left [box-shadow:var(--rim-light),var(--elev-2)]">
             <img src={img(REWARD_ART[r])} alt="" className="pop-3d size-14 shrink-0 object-contain" />
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-black tracking-wide text-coral-dark uppercase">{t('reward.new')}</span>
@@ -675,7 +675,7 @@ function Unlocked({ missions, rewards }: { missions: MissionData[]; rewards: Mil
           <button
             type="button"
             onClick={() => navigate(`/mission/${mission.id}`)}
-            className="tap press rounded-level flex w-full items-center gap-3 bg-sky-soft p-3 text-left shadow-soft"
+            className="tap press rounded-level flex w-full items-center gap-3 bg-sky-soft p-3 text-left [box-shadow:var(--rim-light),var(--elev-2)]"
           >
             <span className="relative grid size-14 shrink-0 place-items-center">
               <img src={img(ART.burst)} alt="" className="anim-spin-slow absolute inset-0 size-full" />

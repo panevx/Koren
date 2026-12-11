@@ -50,7 +50,7 @@ export function Shop() {
       <div className="flex flex-col gap-5 px-4 pb-3 short:pb-8 wide:grid wide:grid-cols-[minmax(0,min(19rem,50%))_minmax(0,1fr)] wide:items-start wide:gap-8 wide:pb-10">
         <div className="flex flex-col gap-4 wide:sticky wide:top-4">
           {/* The purse */}
-          <section aria-labelledby="purse" className="bg-stage-night relative rounded-[var(--radius-stage)] p-5 text-white shadow-stage">
+          <section aria-labelledby="purse" className="leather relative rounded-[var(--radius-stage)] p-5 text-white">
             <h2 id="purse" className="sr-only">{t('shop.purse')}</h2>
             <div className="flex items-center justify-center gap-6 pt-6">
               <span className="mat-ceramic grid size-[min(6.5rem,28vw)] place-items-center">
