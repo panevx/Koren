@@ -2,6 +2,10 @@
   max-width: 48rem;
   aspect-ratio: 1504 / 1046;
   container-type: inline-size;
+  /* The scene is also an <img fetchpriority="high"> in Home.tsx (parser-discovered,
+     so it starts before the CSS background would). The background stays as a fallback.
+     TODO: generate resized variants (e.g. home-adventure-800.webp) and serve them with
+     image-set() / srcset — a single 1504 px file is still downloaded on 320 px phones. */
   background: #096644 url('../assets/home-adventure.webp') center / contain no-repeat;
 }
 
@@ -19,19 +23,23 @@
   line-height: 1;
 }
 
-/* The Bulgarian greeting is already printed on the artwork. */
+/* The Bulgarian greeting is already printed on the artwork, so the text stays hidden
+   in bg — removing this would print the greeting twice. The level-based greeting
+   in Home.tsx therefore only becomes visible in other languages. */
 :lang(bg) > .home-adventure-greeting {
   clip-path: inset(50%);
 }
 
 .home-adventure-mission {
   position: absolute;
-  inset: 59.5% 0 2.5%;
+  inset: 56.5% 0 2%;
 }
 .home-mission-link {
   display: grid;
   height: 100%;
-  grid-template-rows: 29fr 31fr 8fr 32fr;
+  /* The last row is the "Continue" action: it needs room for a >=48 px tap target,
+     so the (mostly empty) first row gives up space to it. */
+  grid-template-rows: 20fr 30fr 8fr 42fr;
   justify-items: center;
   align-items: center;
   text-align: center;
@@ -81,13 +89,19 @@
 }
 .home-mission-action {
   grid-row: 4;
-  height: 7.6cqw;
+  /* Was ~22–25 px tall on a 320–360 px phone. Now at least the tap target, capped
+     at 13cqw: the slab is aspect-ratio-locked, so the full 56 px --tap would overflow
+     and get clipped by .home-adventure (overflow-hidden). ~43–49 px on narrow phones —
+     verify visually on a real phone (see the PR description). */
+  height: max(7.6cqw, min(var(--tap), 13cqw));
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .45em;
-  font-size: 3.6cqw;
-  white-space: nowrap;
+  font-size: max(3.6cqw, 0.95rem);
+  line-height: 1.15;
+  padding-inline: 0.75em;
+  text-wrap: balance;
 }
 .home-mission-status {
   position: absolute;
