@@ -21,8 +21,14 @@ export function AgeSelect() {
       <TopBar title={t('age.title')} fallback="/" />
       <div className="flex flex-1 flex-col gap-4 px-4 wide:px-2">
         <p className="text-center font-bold text-muted">{t('age.subtitle')}</p>
-        <AgePicker action={wide ? next : undefined} />
-        {wide && <p className="text-center text-sm text-muted">{t('age.hint')}</p>}
+        <AgePicker />
+        {/* Wide: "Next" sits under the worlds next to the note for parents — there is no ruler beside it any more. */}
+        {wide && (
+          <div className="flex items-center justify-between gap-4">
+            <p className="flex-1 text-sm text-muted">{t('age.hint')}</p>
+            {next}
+          </div>
+        )}
         {/* Phone: "Next" and the note for parents stay at hand in a solid bar at the bottom edge — the worlds scroll above it,
             nothing is half-covered by a fade, and the page ends with the bar's own room (sticky = it takes its place in the flow). */}
         {!wide && (
